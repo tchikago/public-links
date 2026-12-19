@@ -19,93 +19,101 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
 @media print{body{background:white;color:#12172a}main{max-width:none;padding:5mm}h1,.sub,.legend-title,.section-label h2,.header-grid,.time,.artist,.genre,.note,.recap,.footer{color:#12172a !important}.set-card,.set-card.alt,.schedule-row.featured .set-card.main,.recap,.legend{background:white;box-shadow:none}.set-card,.schedule-row.featured .set-card.main{border-color:#aaa}.header-grid{position:static;background:white}.header-grid div{background:#eee!important;color:#111}.schedule-row{break-inside:avoid}.recap{break-inside:avoid}}
 
 
-/* Editorial festival refinement: warmer, lighter, more geometric */
-:root { --bg:#322b40; --panel:#4a3d50; --panel2:#405361; --text:#fff7ee; --muted:#eee0e8; --border:#8c788b; --yellow:#ffe0b0; --violet:#f1d4fb; --cyan:#bde9e6; --green:#c0edcc; }
+/* Mundo Psicodelico: a lighter, more tactile editorial palette */
+:root {
+  --bg:#f7f0e8;--panel:#fffaf4;--panel2:#eaf0e9;--text:#312b33;
+  --muted:#675c62;--border:#e2d3c7;--yellow:#a7533f;
+  --violet:#80516f;--cyan:#357678;--green:#46775b;
+}
 body {
-  background:radial-gradient(ellipse at 0% 0%,rgba(188,112,143,.22),transparent 37rem),
-  radial-gradient(ellipse at 100% 37%,rgba(94,163,169,.15),transparent 37rem),
-  linear-gradient(155deg,#43344c 0%,#322b40 56%,#2b3f4b 100%);
+  color:var(--text);
+  background:radial-gradient(ellipse at 8% -2%,rgba(248,201,167,.47),transparent 36rem),
+    radial-gradient(ellipse at 105% 48%,rgba(186,214,202,.37),transparent 31rem),
+    linear-gradient(155deg,#faf4eb 0%,#f7f0e8 57%,#f0eee8 100%);
 }
-main {max-width:860px}
+main {max-width:860px;padding-top:23px}
 header {
-  border-radius:5px;
-  border-color:#c7a0a0;
-  background:radial-gradient(circle at 88% 5%,rgba(255,218,161,.26),transparent 16rem),
-  linear-gradient(116deg,#86566c 0%,#645171 52%,#436578 100%);
-  box-shadow:0 10px 24px rgba(30,22,39,.2);
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:23px 22px 18px;margin-bottom:16px;
+  border:0;border-top:3px solid #bf7966;border-radius:6px 3px 5px 2px;
+  background:linear-gradient(115deg,rgba(251,229,209,.96),rgba(243,229,216,.91) 53%,rgba(220,231,218,.84));
+  box-shadow:0 8px 22px rgba(87,59,52,.065);
 }
-header::before {border-color:rgba(255,235,177,.36)}
-.sub,.eyebrow {color:#ffeddd}
-.info {border-radius:2px;border-color:#c7a4ae;background:rgba(54,36,62,.24);color:#fff4e5}
-.legend {border-radius:3px;border-color:#8e778b;background:#493b51}
-.legend-title,.legend-note,.mini-legend {color:#f2e3ea}
-.stage {border-radius:2px}
-.stage-P {background:#735282;border-color:#c89bd8;color:#fff0ff}
-.stage-M {background:#346879;border-color:#83cbd4;color:#edfffa}
-.stage-R {background:#4c7157;border-color:#a0d5a8;color:#f0fff2}
-.header-grid {background:linear-gradient(180deg,rgba(50,43,64,.98) 76%,rgba(50,43,64,0))}
-.header-grid div {border-radius:2px;border-color:#ae91a4;background:#695b74;color:#fff5eb}
-.header-grid div:first-child {border-color:#d0a3a0;background:#825c79}
-.header-grid div:last-child {border-color:#83b7c1;background:#486978}
-.set-card {border-radius:3px;border-color:#937c92;background:linear-gradient(150deg,#59495e,#493d53);box-shadow:none}
-.set-card.alt {border-color:#7e9a9f;background:linear-gradient(145deg,#536776,#435666)}
-.schedule-row.featured .set-card.main {border-color:#f4c58f;background:linear-gradient(125deg,#76536a,#56465f);box-shadow:inset 3px 0 0 #ffd399}
-.artist {color:#fff9f2}
-.time {color:#ffe2b3}
-.time.alt-time {color:#dcfffb}
-.important {border-radius:2px;border-color:#f1ca9b;background:rgba(250,214,167,.17);color:#ffebc5}
-.genre,.alt .genre {color:#f0e2e9}
-.note {color:#eadde7}
-.note strong {color:#ffe0ac}
-.recap {border-radius:4px;border-color:#d6a7a8;background:linear-gradient(135deg,#73536f,#475e72)}
-.recap p,.highlight .description {color:#f2e5ee}
-.highlight {border-top-color:rgba(255,229,209,.26)}
-.highlight .clock {color:#ffe2b4}
-.section-label span {color:#f0e2e8}
-.demo-note {
-  padding:8px 11px;margin:0 0 11px;border-left:3px solid #ffd9a1;
-  background:rgba(255,224,174,.12);color:#fff1d8;
-  font-size:11px;line-height:1.35;
-}
-.schedule-row[hidden],.now-marker[hidden] {display:none !important}
-.schedule-row.current-row .set-card {border-top-color:#e4b0a4}
-.now-marker {
-  display:flex;flex-direction:column;align-items:center;gap:9px;
-  margin:3px 1px 13px;position:relative;
-}
-.now-track {display:flex;align-items:center;width:100%;gap:10px;min-height:20px}
-.now-track::before,.now-track::after {
-  content:"";height:1.5px;background:#e96c71;flex:1 1 0;min-width:14px;
-}
-.now-chip {
-  flex:0 0 auto;white-space:nowrap;
-  color:#fff4f1;background:#9b3c51;border:1px solid #f1999a;
-  font-size:11px;font-weight:800;letter-spacing:.035em;
-  padding:3px 9px;border-radius:2px;
-}
-.now-control {
-  font:750 11px/1.35 system-ui,-apple-system,sans-serif;
-  letter-spacing:.02em;
-  color:#fff5e9;background:#514057;border:1px solid #d1a4ae;
-  border-radius:2px;padding:8px 17px;min-height:35px;
-  cursor:pointer;touch-action:manipulation;
-}
-.now-control:hover,.now-control:focus-visible {background:#70556c;outline:2px solid #ffcfae;outline-offset:2px}
-.now-control:active {transform:translateY(1px)}
+header::before,header::after {content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid rgba(168,104,102,.21)}
+header::before {width:248px;height:191px;right:-96px;top:-103px;border-radius:49% 51% 39% 61%;transform:rotate(-25deg)}
+header::after {width:154px;height:180px;right:24px;top:-113px;border-radius:65% 35% 55% 45%;transform:rotate(22deg);border-color:rgba(88,139,122,.22)}
+h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size:clamp(30px,6.7vw,43px);font-weight:700;color:#4b3541;line-height:1.04;margin:10px 0 9px}
+.eyebrow {font-size:10px;letter-spacing:.18em;color:#8e5b5c;font-weight:850}
+.sub {color:#65545b;margin-bottom:17px;font-size:13px}
+.badge-line {margin-bottom:0;gap:8px}
+.info {border:0;border-bottom:1px solid rgba(163,113,105,.40);border-radius:2px;background:rgba(255,252,244,.50);padding:6px 8px;color:#674957;font-weight:700}
+.legend {border:0;border-top:1px solid #decfc4;border-bottom:1px solid #decfc4;border-radius:0;background:transparent;padding:12px 3px;margin-bottom:20px}
+.legend-title,.legend-note,.mini-legend {color:#706268}
+.stage {border-radius:3px;border:0}
+.stage-P {background:#f0deec;color:#6d3b6d}
+.stage-M {background:#d5ebea;color:#24656b}
+.stage-R {background:#dce9d8;color:#466b48}
+.stars-1 {color:#55875f}.stars-2 {color:#497f8b}.stars-3 {color:#b77e37}
+.section-label {margin-bottom:5px}
+.section-label h2 {color:#48343f;font-size:18px;letter-spacing:-.015em}
+.section-label span {color:#8a7576}
+.header-grid {padding:7px 0 9px;background:linear-gradient(180deg,rgba(247,240,232,.98) 80%,rgba(247,240,232,0));z-index:8}
+.header-grid div {background:transparent!important;border:0;border-bottom:2px solid #b98273;border-radius:0;padding:7px 4px 8px;color:#72505b;font-size:10px;letter-spacing:.11em}
+.header-grid div:first-child {background:transparent;border-color:#c48673}
+.header-grid div:last-child {background:transparent;border-color:#7ba9a4;color:#456d71}
+.schedule-row {position:relative;isolation:isolate}
+.set-card {position:relative;z-index:2;border:0;border-left:2px solid rgba(183,115,96,.48);border-radius:5px 6px 3px 4px;padding:12px 12px 13px;background:rgba(255,253,248,.78);box-shadow:0 3px 13px rgba(88,64,60,.065)}
+.set-card.alt {border:0;border-left:2px solid rgba(97,146,143,.58);background:rgba(227,240,232,.76)}
+.schedule-row.featured .set-card.main {border:0;border-left:3px solid #bf7560;border-radius:5px 4px 5px 3px;background:rgba(255,229,209,.83);box-shadow:0 4px 15px rgba(128,73,60,.09)}
+.schedule-row.current-row .set-card.main {border-left-color:#af594d}
+.topline {min-height:22px;margin-bottom:8px;gap:4px}
+.time,.time.alt-time {color:#a4503e;font-size:13px;font-weight:850}
+.time.alt-time {color:#417679;font-size:11px}
+.important {color:#aa594c;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.055em}
+.artist {color:#302b33;font-weight:760;font-size:15px;letter-spacing:-.02em}
+.genre,.alt .genre {color:#695e64}
+.meta {margin-top:9px}
+.alt .line {margin-top:0}
+.note {color:#75666b;margin:17px 2px 22px}
+.note strong {color:#a3503f}
+.recap {border:0;border-top:2px solid #bb8977;border-radius:5px 3px 6px 4px;background:linear-gradient(128deg,rgba(255,234,215,.90),rgba(234,237,223,.87));padding:20px 19px 13px;box-shadow:0 5px 17px rgba(88,64,60,.055)}
+.recap h2 {font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.015em;color:#503946;font-size:23px}
+.recap p,.highlight .description {color:#6b5e63}
+.highlight {border-top:1px solid rgba(157,120,107,.23)}
+.highlight .clock {color:#a55342}
+.footer {color:#887c80}
+.demo-note {margin:0 0 11px;padding:8px 10px;background:rgba(249,221,188,.44);border:0;border-left:2px solid #c98764;color:#805c4f;font-size:11px;line-height:1.35}
+.schedule-row[hidden] {display:none!important}
+.now-marker {display:none!important}
+.time-trace {position:absolute;left:0;right:0;height:2px;background:#bf4148;opacity:.94;z-index:1;pointer-events:none;top:var(--now-progress,50%);box-shadow:0 0 7px rgba(196,66,72,.20)}
+.time-trace-label {position:absolute;top:calc(var(--now-progress,50%) - 17px);left:8px;font-size:10px;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:.025em;color:#aa3f43;z-index:3;pointer-events:none;text-shadow:0 1px 1px #fffaf4,1px 0 1px #fffaf4}
+#nowControl {position:absolute;right:9px;top:-18px;z-index:5;min-height:33px;padding:6px 10px;border:1px solid #caa89a;border-radius:3px;background:#fff8ee;color:#6e4545;box-shadow:0 3px 8px rgba(91,56,55,.13);font:780 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.015em;cursor:pointer;touch-action:manipulation}
+#nowControl:hover,#nowControl:focus-visible {background:#fff0df;outline:2px solid #a9584e;outline-offset:2px}
+#nowControl:active {transform:translateY(1px)}
+#nowControl[hidden] {display:none!important}
 @media (max-width:540px) {
-  header {border-radius:3px}
-  .legend,.recap {border-radius:3px}
-  .header-grid div,.set-card,.set-card.alt {border-radius:2px}
-  .now-marker {margin:2px 0 12px}
-  .now-chip {font-size:10px;padding:3px 7px}
-  .now-control {padding:8px 13px}
+ main {padding-top:15px}
+ header {padding:20px 15px 16px;margin-bottom:13px;border-radius:4px 3px 5px 2px}
+ h1 {font-size:32px}
+ .sub {font-size:12px}
+ .legend {padding:10px 1px;margin-bottom:15px}
+ .header-grid div {padding:7px 3px 8px;font-size:10px}
+ .set-card,.set-card.alt,.schedule-row.featured .set-card.main {padding:11px 9px 12px;border-radius:4px 5px 3px 4px}
+ .artist {font-size:13px}
+ .meta {font-size:10px;margin-top:9px}
+ .time {font-size:12px}
+ .time.alt-time {font-size:11px}
+ .important {font-size:8px}
+ .recap {padding:17px 13px 11px}
+ .time-trace-label {left:5px;font-size:9px}
+ #nowControl {right:5px;top:-16px;min-height:30px;padding:5px 8px;font-size:10px}
 }
 @media print {
-  .demo-note,.now-marker {display:none !important}
-  .schedule-row[hidden] {display:grid !important}
-  body {background:white;color:#222}
-  header,.legend,.set-card,.set-card.alt,.schedule-row.featured .set-card.main,.recap {background:white !important;color:#222;box-shadow:none}
-  .artist,.time,.time.alt-time,.genre,.alt .genre,h1,h2,.highlight .clock,.highlight .description {color:#222 !important}
+ .demo-note,.time-trace,.time-trace-label,#nowControl {display:none!important}
+ .schedule-row[hidden] {display:grid!important}
+ body {background:white;color:#29242a}
+ header,.legend,.set-card,.set-card.alt,.schedule-row.featured .set-card.main,.recap {background:white!important;color:#29242a;box-shadow:none}
+ .artist,.time,.time.alt-time,.genre,.alt .genre,h1,h2,.highlight .clock,.highlight .description {color:#29242a!important}
 }
 
 </style>
@@ -117,7 +125,7 @@ header::before {border-color:rgba(255,235,177,.36)}
 <div class="legend-side"><span class="legend-title">Porte</span><span class="stars stars-1">★</span><span class="stars stars-2">★★</span><span class="stars stars-3">★★★</span><span class="mini-legend">ascensão → destaque</span></div></section>
 <section aria-label="Grade de shows"><div class="section-label"><h2>Seu caminho pela noite</h2><span>✦ = momentos principais</span></div>
 
-<div id="demoNote" class="demo-note">Prévia interativa: simulando domingo, 20/12, às 01h40. O horário real será ativado após sua validação.</div>
+<div id="demoNote" class="demo-note">Prévia · domingo, 20/12, às 01h40 (horário simulado para validar a navegação).</div>
 <div class="header-grid"><div>Rota principal</div><div>Alternativa</div></div>
 <div id="nowMarker" class="now-marker" hidden>
   <div class="now-track"><span id="nowChip" class="now-chip">AGORA</span></div>
@@ -243,72 +251,69 @@ header::before {border-color:rgba(255,235,177,.36)}
 <script>
 (function () {
   "use strict";
-  // Versão de validação. Trocar por null depois de aprovada:
-  // antes do festival, a grade inteira permanece aberta.
+  // Previa para validacao; remover a data simulada depois da aprovacao.
+  // Com null, antes do festival a grade inteira fica aberta.
   const SIMULATED_NOW = "2026-12-20T01:40:00-03:00";
   const rows = Array.from(document.querySelectorAll(".schedule-row[data-start]"));
-  const marker = document.getElementById("nowMarker");
-  const label = document.getElementById("nowChip");
   const control = document.getElementById("nowControl");
+  const marker = document.getElementById("nowMarker");
   const demoNote = document.getElementById("demoNote");
-  if (!rows.length || !marker || !control || !label) return;
-
-  const starts = rows.map(function (row) { return Date.parse(row.dataset.start); });
+  if (!rows.length || !control) return;
+  // Remove o espaco reservado ao marcador antigo sem perder o controle.
+  if (marker) {
+    marker.parentNode.insertBefore(control, marker);
+    marker.remove();
+  }
+  const starts = rows.map(row => Date.parse(row.dataset.start));
   const lastStop = starts[starts.length - 1] + 2 * 60 * 60 * 1000;
   const formatTime = new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hour12: false
+    timeZone: "America/Sao_Paulo", hour:"2-digit", minute:"2-digit", hour12:false
   });
+  const trace = document.createElement("span");
+  trace.className = "time-trace";
+  trace.setAttribute("aria-hidden", "true");
+  const traceLabel = document.createElement("span");
+  traceLabel.className = "time-trace-label";
+  traceLabel.setAttribute("aria-hidden", "true");
   let expanded = false;
-  let previousIndex = -1;
-
   function draw() {
     const now = SIMULATED_NOW ? new Date(SIMULATED_NOW) : new Date();
     const timestamp = now.getTime();
     const active = timestamp >= starts[0] && timestamp < lastStop;
     if (demoNote) demoNote.hidden = !SIMULATED_NOW;
-
     if (!active) {
-      marker.hidden = true;
-      rows.forEach(function (row) {
-        row.hidden = false;
-        row.classList.remove("current-row");
-      });
-      previousIndex = -1;
+      control.hidden = true;
+      trace.remove();
+      traceLabel.remove();
+      rows.forEach(row => { row.hidden = false; row.classList.remove("current-row"); });
       return;
     }
-
     let currentIndex = starts.length - 1;
-    for (let i = 0; i < starts.length - 1; i++) {
-      if (timestamp < starts[i + 1]) {
-        currentIndex = i;
-        break;
-      }
+    for (let i=0; i<starts.length-1; i++) {
+      if (timestamp < starts[i+1]) { currentIndex = i; break; }
     }
-    rows.forEach(function (row, i) {
-      row.hidden = !expanded && Math.abs(i - currentIndex) > 1;
+    rows.forEach((row, i) => {
+      row.hidden = !expanded && i !== currentIndex && i !== currentIndex - 1;
       row.classList.toggle("current-row", i === currentIndex);
     });
-    label.textContent = "AGORA · " + formatTime.format(now);
-    control.textContent = expanded ? "Recolher aos horários próximos ↑" : "Ver programação completa ↓";
-    control.setAttribute("aria-expanded", expanded ? "true" : "false");
-    marker.hidden = false;
-
-    // A linha fica na separação entre horários, sem cobrir texto ou palcos.
-    if (previousIndex !== currentIndex || marker.previousElementSibling !== rows[currentIndex]) {
-      rows[currentIndex].insertAdjacentElement("afterend", marker);
-    }
-    previousIndex = currentIndex;
+    const activeRow = rows[currentIndex];
+    const nextStart = currentIndex < starts.length-1 ? starts[currentIndex+1] : lastStop;
+    const fraction = Math.max(.12, Math.min(.88, (timestamp - starts[currentIndex]) / (nextStart - starts[currentIndex])));
+    activeRow.style.setProperty("--now-progress", (fraction*100).toFixed(2)+"%");
+    traceLabel.textContent = formatTime.format(now).replace(":", "h");
+    activeRow.append(trace, traceLabel, control);
+    control.hidden = false;
+    control.textContent = expanded ? "Recolher ↑" : "Mostrar todos ↓";
+    control.setAttribute("aria-expanded", String(expanded));
   }
-
-  control.addEventListener("click", function () {
+  control.addEventListener("click", () => {
     expanded = !expanded;
     draw();
-    marker.scrollIntoView({ behavior: "smooth", block: "center" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    control.scrollIntoView({behavior:reduceMotion?"instant":"smooth",block:"center"});
   });
   draw();
-  setInterval(draw, 30 * 1000);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) draw();
-  });
+  setInterval(draw, 30*1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
 })();
 </script></body></html>
