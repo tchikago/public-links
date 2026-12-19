@@ -17,11 +17,87 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
 .note{font-size:12px;color:#adb6cb;line-height:1.5;margin:16px 2px 24px}.recap{border:1px solid #6b5b8b;border-radius:18px;background:linear-gradient(140deg,#2a2441,#19223a);padding:18px 16px 12px}.recap h2{font-size:19px}.recap p{font-size:12px;color:#d0cce0;margin:7px 0 14px}.highlight{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid #4b4761}.highlight .clock{font-weight:900;color:#ffdb91;font-size:14px}.highlight b{font-size:14px}.highlight .description{font-size:12px;color:#c5cbdd;margin-top:3px}.footer{font-size:11px;color:#8d96b2;margin-top:18px;line-height:1.6}.bottom{padding-bottom:calc(5px + env(safe-area-inset-bottom))}
 @media (max-width:430px){main{padding:21px 11px 30px}h1{font-size:30px}.sub{font-size:12px}.badge-line{margin-bottom:14px}.legend{padding:10px;margin-bottom:17px}.header-grid{gap:7px;margin-bottom:7px}.header-grid div{padding:9px 8px;font-size:10px}.schedule-row{gap:7px;margin-bottom:7px}.set-card{padding:10px 8px;border-radius:10px}.artist{font-size:13px}.meta{font-size:10.5px}.time{font-size:12px}.important{font-size:8px}.alt .line{margin-top:25px}.recap{padding:16px 12px}.stars{font-size:11px}}
 @media print{body{background:white;color:#12172a}main{max-width:none;padding:5mm}h1,.sub,.legend-title,.section-label h2,.header-grid,.time,.artist,.genre,.note,.recap,.footer{color:#12172a !important}.set-card,.set-card.alt,.schedule-row.featured .set-card.main,.recap,.legend{background:white;box-shadow:none}.set-card,.schedule-row.featured .set-card.main{border-color:#aaa}.header-grid{position:static;background:white}.header-grid div{background:#eee!important;color:#111}.schedule-row{break-inside:avoid}.recap{break-inside:avoid}}
+
+/* The Journey: a warm, night-garden visual treatment */
+:root { --bg:#111c2a; --panel:#29283d; --panel2:#243444; --text:#fff2de; --muted:#d5cbd3; --border:#575269; --yellow:#ffcf9a; --violet:#e2b6ed; --cyan:#ace5e1; --green:#b7dfbe; }
+body {
+  color:var(--text);
+  background:radial-gradient(ellipse at 0% 0%,rgba(120,65,130,.32),transparent 38rem),
+  radial-gradient(ellipse at 100% 30%,rgba(33,116,118,.19),transparent 35rem),
+  radial-gradient(ellipse at 0% 100%,rgba(164,95,89,.12),transparent 38rem),var(--bg);
+  line-height:1.46;
+}
+main { max-width:860px; padding:24px 18px 60px; }
+header {
+  position:relative; isolation:isolate; overflow:hidden;
+  margin:0 0 19px; padding:28px 27px 24px; border-radius:24px;
+  border:1px solid rgba(247,189,141,.55);
+  background:radial-gradient(circle at 88% 5%,rgba(210,131,140,.3),transparent 16rem),
+  linear-gradient(115deg,#513354 0%,#292d4c 58%,#193a46 100%);
+  box-shadow:0 12px 34px rgba(5,9,24,.32);
+}
+header:before { content:""; position:absolute;z-index:-1;pointer-events:none;width:245px;height:245px;top:-113px;right:-63px;border:2px solid rgba(255,221,165,.28);border-radius:50%;box-shadow:0 0 0 27px rgba(255,210,156,.065),0 0 0 55px rgba(255,210,156,.035); }
+header:after { content:"✳";position:absolute;z-index:-1;pointer-events:none;bottom:-65px;right:16px;color:rgba(255,210,150,.09);font:180px/1 Georgia,serif;transform:rotate(-15deg); }
+.eyebrow { color:#ffe1bf;font-size:10px;font-weight:800;letter-spacing:.17em; }
+h1 { margin:13px 0 11px;max-width:690px;font:700 clamp(34px,7vw,53px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 14px rgba(25,10,35,.22); }
+h1 span { color:#ffd8a6;font-size:.67em;vertical-align:.07em; }
+.sub { color:#f3e0e6;font-size:13px;margin:0 0 18px; }
+.badge-line { margin:0; }
+.info { border-color:rgba(255,218,179,.34);background:rgba(26,23,49,.32);color:#ffe8d0;padding:6px 11px;font-weight:650; }
+.legend { background:rgba(31,36,56,.8);border-color:#4d5067;border-radius:17px;padding:14px 16px;margin-bottom:27px; }
+.legend-title { color:#cfb9d2; }
+.legend-note,.mini-legend { color:#e3d4db; }
+.stage { border-radius:8px; }
+.stage-P { background:#593570;border-color:#a77bbc;color:#f3d9ff; }
+.stage-M { background:#205763;border-color:#64b0b9;color:#d1fff7; }
+.stage-R { background:#325843;border-color:#78b58d;color:#dbffdd; }
+.stars-1 { color:#b5dfc0; }.stars-2 { color:#aadddf; }.stars-3 { color:#ffd6a1; }
+.section-label { margin-bottom:12px; }
+h2 { font:700 23px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.027em; }
+.section-label span { color:#dbcbd6; }
+.header-grid { background:linear-gradient(180deg,rgba(17,28,42,.97) 82%,rgba(17,28,42,0));backdrop-filter:blur(7px);gap:10px; }
+.header-grid div { background:#40354d;border-color:#655775;border-radius:11px;padding:11px 13px;color:#ffeddf; }
+.header-grid div:first-child { border-color:#a57691;background:linear-gradient(100deg,#634363,#483a55); }
+.header-grid div:last-child { border-color:#5d858c;background:linear-gradient(100deg,#2c5864,#303e52); }
+.schedule-row { gap:10px;margin-bottom:10px; }
+.set-card { background:linear-gradient(145deg,#302b45,#22293c);border-color:#56516b;border-radius:15px;padding:12px 13px 13px;box-shadow:0 4px 12px rgba(5,10,24,.13); }
+.set-card.alt { background:linear-gradient(145deg,#29394a,#242d41);border-color:#48606a; }
+.schedule-row.featured .set-card.main { border-color:#d5a372;background:linear-gradient(120deg,#553849,#372a43 80%);box-shadow:inset 3px 0 0 #f4bc84,0 6px 17px rgba(12,7,23,.2); }
+.topline { min-height:23px;margin-bottom:8px;gap:4px;flex-wrap:nowrap; }
+.time { color:#ffd3a2;font-size:13px;font-weight:850;white-space:nowrap; }
+.time.alt-time { color:#aae5e1;font-size:12px; }
+.important { flex-shrink:0;border:1px solid rgba(251,206,142,.33);border-radius:99px;background:rgba(253,192,117,.11);padding:4px 6px;color:#ffe0ab;font-size:9px;white-space:nowrap; }
+.line { align-items:flex-start;flex-wrap:nowrap;gap:7px;min-height:25px; }
+.artist { flex:1;min-width:0;font-size:16px;line-height:1.21;letter-spacing:-.025em; }
+.meta { margin-top:10px;line-height:1.45; }
+.genre { color:#e3d8e0; }.alt .genre { color:#d1dde1; }
+.alt .line { margin-top:0; }
+.note { color:#d4c5d0;margin:16px 3px 27px; }.note strong { color:#ffd5a3; }
+.recap { border-color:rgba(245,177,132,.56);border-radius:22px;background:radial-gradient(circle at 100% 0%,rgba(247,173,121,.14),transparent 18rem),linear-gradient(145deg,#452e52,#25354b);padding:22px 21px 13px; }
+.recap h2 { font-size:24px; }.recap p { color:#f0dce0; }
+.highlight { border-top-color:rgba(241,194,173,.25);gap:15px; }.highlight .clock { color:#ffd3a1; }.highlight .description { color:#ddd4db; }
+@media(max-width:540px) {
+  main { padding:13px 11px 40px; }
+  header { padding:23px 17px 20px;border-radius:19px;margin-bottom:14px; }
+  header:before { right:-132px;top:-123px; }
+  h1 { font-size:clamp(33px,8.3vw,43px); }
+  .sub { font-size:12px;margin-bottom:15px; }
+  .legend { padding:12px 11px;margin-bottom:21px; }
+  .section-label h2 { font-size:20px; }
+  .header-grid { gap:8px; }.header-grid div { padding:10px;font-size:9px; }
+  .schedule-row { gap:8px;margin-bottom:8px; }.set-card { padding:11px 10px 12px;border-radius:12px; }
+  .artist { font-size:14px; }.time { font-size:12px; }.time.alt-time { font-size:11px; }
+  .important { font-size:8px;padding:3px 5px; }.recap { padding:19px 15px 10px; }.recap h2 { font-size:21px; }
+}
+@media(max-width:360px) { .set-card { padding:10px 8px 11px; }.artist { font-size:13px; }.important { font-size:7px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { header,.set-card,.set-card.alt,.recap,.legend { color:#222!important;background:white!important;box-shadow:none!important; }.artist,h1,h2,.genre,.time,.alt-time { color:#222!important; }.header-grid { position:static; } }
+
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">Roteiro pessoal · primeira versão · São Paulo</div><h1>Mundo Psicodélico <span aria-hidden="true">✺</span></h1><p class="sub">Sábado 19 → domingo 20 de dezembro de 2026 · 12 paradas · 3 palcos</p>
-<div class="badge-line"><span class="info">✦ 4 destaques</span><span class="info">Rota principal + alternativas</span><span class="info">Consulta offline</span></div></header>
+<header><div class="eyebrow">The Journey · São Paulo · 19–20 dezembro</div><h1>Mundo Psicodélico <span aria-hidden="true">✺</span></h1><p class="sub">Sábado 19 → domingo 20 de dezembro de 2026 · 12 paradas · 3 palcos</p>
+<div class="badge-line"><span class="info">✦ 4 destaques</span><span class="info">Rota principal + alternativas</span></div></header>
 <section class="legend" aria-label="Legenda de palcos e porte"><div class="legend-side"><span class="legend-title">Palcos</span><span class="stage stage-P">P</span><span class="legend-note">Psicodélico</span><span class="stage stage-M">M</span><span class="legend-note">Mundo</span><span class="stage stage-R">R</span><span class="legend-note">Raízes</span></div>
 <div class="legend-side"><span class="legend-title">Porte</span><span class="stars stars-1">★</span><span class="stars stars-2">★★</span><span class="stars stars-3">★★★</span><span class="mini-legend">ascensão → destaque</span></div></section>
 <section aria-label="Grade de shows"><div class="section-label"><h2>Seu caminho pela noite</h2><span>✦ = momentos principais</span></div>
@@ -31,7 +107,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Avalon</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Full-on psy · intenso e psicodélico</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">L3AF</span> <span class="alt-time">(19h)</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
+    <div class="topline"><span class="time alt-time">(19h)</span></div>
+    <div class="line"><span class="artist">L3AF</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Full-on psy · psicodelia intensa</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -39,7 +116,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Omiki</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Progressive psy · drops eufóricos</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Angel D-Nix</span>  <span class="stage stage-R" title="Palco Raízes">R</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Angel D-Nix</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Progressive psy · melódico e eufórico</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -47,7 +125,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Galucci</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Melodic techno · groove melódico</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Kvera</span>  <span class="stage stage-R" title="Palco Raízes">R</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Kvera</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Psytrance · energético</span></div>
   </article></div>
 <div class="schedule-row featured"><article class="set-card main">
@@ -55,7 +134,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Silver Panda</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Melodic techno · clímax emotivo</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Nomoretax</span>  <span class="stage stage-R" title="Palco Raízes">R</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Nomoretax</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Progressive psy · hipnótico e melódico</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -63,7 +143,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Adam Sellouk</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Indie dance · groove e tensão</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Chapeleiro</span>  <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Chapeleiro</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Brutal bass · graves marcantes</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -71,7 +152,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Ranty</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Psytrance · drops explosivos</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Berg</span>  <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Berg</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Progressive psy · groove eufórico</span></div>
   </article></div>
 <div class="schedule-row featured"><article class="set-card main">
@@ -79,7 +161,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Vini Vici</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Psytrance de festival · drops explosivos</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Victor Ruiz</span>  <span class="stage stage-M" title="Palco Mundo">M</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Victor Ruiz</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Peak-time techno · sombrio e intenso</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -87,7 +170,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Victor Ruiz</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Peak-time techno · sombrio e intenso</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Vini Vici</span> <span class="alt-time">(continuar)</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
+    <div class="topline"><span class="time alt-time">(continuar)</span></div>
+    <div class="line"><span class="artist">Vini Vici</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Psytrance de festival · continuar o set</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -95,7 +179,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Sayba</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Acid hard techno · industrial</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Tao Andra</span> <span class="alt-time">(04h30)</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
+    <div class="topline"><span class="time alt-time">(04h30)</span></div>
+    <div class="line"><span class="artist">Tao Andra</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Techno · energético e groovado</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -103,7 +188,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Salvyan</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-1" title="Porte relativo: 1 de 3">★</span> <span class="genre">Hard techno · pesado e acelerado</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Tao Andra</span> <span class="alt-time">(continuar)</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
+    <div class="topline"><span class="time alt-time">(continuar)</span></div>
+    <div class="line"><span class="artist">Tao Andra</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Techno · energético e groovado</span></div>
   </article></div>
 <div class="schedule-row featured"><article class="set-card main">
@@ -111,7 +197,8 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Giorgia Angiuli</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-3" title="Porte relativo: 3 de 3">★★★</span> <span class="genre">Techno live · experimental e melódico</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Lolly Stardusty</span>  <span class="stage stage-R" title="Palco Raízes">R</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Lolly Stardusty</span> <span class="stage stage-R" title="Palco Raízes">R</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">EBM / techno · sombrio e industrial</span></div>
   </article></div>
 <div class="schedule-row "><article class="set-card main">
@@ -119,12 +206,13 @@ h1{font-size:clamp(27px,6.8vw,42px);line-height:1.08;letter-spacing:-.045em;marg
     <div class="line"><span class="artist">Acid Asian</span> <span class="stage stage-M" title="Palco Mundo">M</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Acid techno · distorcido e intenso</span></div>
   </article><article class="set-card alt">
-    <div class="line"><span class="artist">Breezy</span>  <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
+    <div class="topline"></div>
+    <div class="line"><span class="artist">Breezy</span> <span class="stage stage-P" title="Palco Psicodélico">P</span></div>
     <div class="meta"><span class="stars stars-2" title="Porte relativo: 2 de 3">★★</span> <span class="genre">Psytrance · energético e festivo</span></div>
   </article></div>
 </section>
-<p class="note"><strong>* 03h35 e 04h15:</strong> horários sugeridos de troca de palco, não necessariamente início dos sets. Quando a alternativa começa em outro horário, ele aparece entre parênteses. O porte é um julgamento relativo de reconhecimento, não de qualidade. Estilos são descrições aproximadas dos artistas, não garantia do set.</p>
-<section class="recap" aria-label="Quatro momentos principais"><h2>✦ Os quatro momentos principais</h2><p>Minha seleção de destaques no roteiro — ajuste como preferir antes de publicar.</p>
+<p class="note"><strong>* 03h35 e 04h15:</strong> horários sugeridos para trocar de palco, não necessariamente início dos sets.</p>
+<section class="recap" aria-label="Quatro momentos principais"><h2>✦ Os quatro momentos principais</h2><p>Quatro momentos para sentir a noite mudar de ritmo, do primeiro drop ao amanhecer.</p>
 <div class="highlight"><span class="clock">18h30</span><div><b>Avalon <span class="stage stage-P">P</span></b><div class="description">Abertura com full-on psy, para entrar logo na energia da pista.</div></div></div>
 <div class="highlight"><span class="clock">23h30</span><div><b>Silver Panda <span class="stage stage-M">M</span></b><div class="description">Momento melódico de maior apelo, antes da madrugada mais pesada.</div></div></div>
 <div class="highlight"><span class="clock">03h</span><div><b>Vini Vici <span class="stage stage-P">P</span></b><div class="description">Grande pico de psytrance de festival; opção de migrar para Victor Ruiz.</div></div></div>
