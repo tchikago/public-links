@@ -81,7 +81,6 @@ h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size
 .highlight {border-top:1px solid rgba(157,120,107,.23)}
 .highlight .clock {color:#a55342}
 .footer {color:#887c80}
-.demo-note {margin:0 0 11px;padding:8px 10px;background:rgba(249,221,188,.44);border:0;border-left:2px solid #c98764;color:#805c4f;font-size:11px;line-height:1.35}
 .schedule-row[hidden] {display:none!important}
 .now-marker {display:none!important}
 .time-trace {position:absolute;left:0;right:0;height:2px;background:#bf4148;opacity:.94;z-index:1;pointer-events:none;top:var(--now-progress,50%);box-shadow:0 0 7px rgba(196,66,72,.20)}
@@ -108,7 +107,7 @@ h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size
  #nowControl {right:5px;top:-16px;min-height:30px;padding:5px 8px;font-size:10px}
 }
 @media print {
- .demo-note,.time-trace,.time-trace-label,#nowControl {display:none!important}
+ .time-trace,.time-trace-label,#nowControl {display:none!important}
  .schedule-row[hidden] {display:grid!important}
  body {background:white;color:#29242a}
  header,.legend,.set-card,.set-card.alt,.schedule-row.featured .set-card.main,.recap {background:white!important;color:#29242a;box-shadow:none}
@@ -151,7 +150,6 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
 
 <section aria-label="Grade de shows">
 
-<div id="demoNote" class="demo-note">Prévia · domingo, 20/12, às 01h40 (horário simulado para validar a navegação).</div>
 <div class="header-viewport"><div class="header-grid"><div>Rota principal</div><div>Alternativa 1 <span aria-hidden="true">→</span></div><div>Alternativa 2</div></div></div>
 <div id="nowMarker" class="now-marker" hidden>
   <div class="now-track"><span id="nowChip" class="now-chip">AGORA</span></div>
@@ -279,13 +277,9 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
 <script>
 (function () {
   "use strict";
-  // Previa para validacao; remover a data simulada depois da aprovacao.
-  // Com null, antes do festival a grade inteira fica aberta.
-  const SIMULATED_NOW = "2026-12-20T01:40:00-03:00";
   const rows = Array.from(document.querySelectorAll(".schedule-row[data-start]"));
   const control = document.getElementById("nowControl");
   const marker = document.getElementById("nowMarker");
-  const demoNote = document.getElementById("demoNote");
   if (!rows.length || !control) return;
   // Remove o espaco reservado ao marcador antigo sem perder o controle.
   if (marker) {
@@ -317,10 +311,9 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
   window.addEventListener("resize", syncGrade);
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncGrade).observe(grade);
   function draw() {
-    const now = SIMULATED_NOW ? new Date(SIMULATED_NOW) : new Date();
+    const now = new Date();
     const timestamp = now.getTime();
     const active = timestamp >= starts[0] && timestamp < lastStop;
-    if (demoNote) demoNote.hidden = !SIMULATED_NOW;
     if (!active) {
       control.hidden = true;
       trace.remove();
