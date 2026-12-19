@@ -34,7 +34,7 @@ body {
 main {max-width:860px;padding-top:23px}
 header {
   position:relative;isolation:isolate;overflow:hidden;
-  padding:23px 22px 18px;margin-bottom:16px;
+  padding:13px 22px 9px;margin-bottom:3px;
   border:0;border-top:3px solid #bf7966;border-radius:6px 3px 5px 2px;
   background:linear-gradient(115deg,rgba(251,229,209,.96),rgba(243,229,216,.91) 53%,rgba(220,231,218,.84));
   box-shadow:0 8px 22px rgba(87,59,52,.065);
@@ -42,9 +42,9 @@ header {
 header::before,header::after {content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid rgba(168,104,102,.21)}
 header::before {width:248px;height:191px;right:-96px;top:-103px;border-radius:49% 51% 39% 61%;transform:rotate(-25deg)}
 header::after {width:154px;height:180px;right:24px;top:-113px;border-radius:65% 35% 55% 45%;transform:rotate(22deg);border-color:rgba(88,139,122,.22)}
-h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size:clamp(30px,6.7vw,43px);font-weight:700;color:#4b3541;line-height:1.04;margin:10px 0 9px}
+h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size:clamp(30px,6.7vw,43px);font-weight:700;color:#4b3541;line-height:1.04;margin:6px 0 4px}
 .eyebrow {font-size:10px;letter-spacing:.18em;color:#8e5b5c;font-weight:850}
-.sub {color:#65545b;margin-bottom:17px;font-size:13px}
+.sub {color:#65545b;margin-bottom:0;font-size:13px}
 .badge-line {margin-bottom:0;gap:8px}
 .info {border:0;border-bottom:1px solid rgba(163,113,105,.40);border-radius:2px;background:rgba(255,252,244,.50);padding:6px 8px;color:#674957;font-weight:700}
 .legend {border:0;border-top:1px solid #decfc4;border-bottom:1px solid #decfc4;border-radius:0;background:transparent;padding:12px 3px;margin-bottom:20px}
@@ -57,7 +57,7 @@ h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size
 .section-label {margin-bottom:5px}
 .section-label h2 {color:#48343f;font-size:18px;letter-spacing:-.015em}
 .section-label span {color:#8a7576}
-.header-grid {padding:7px 0 9px;background:linear-gradient(180deg,rgba(247,240,232,.98) 80%,rgba(247,240,232,0));z-index:8}
+.header-grid {padding:3px 0 4px;background:linear-gradient(180deg,rgba(247,240,232,.98) 80%,rgba(247,240,232,0));z-index:8}
 .header-grid div {background:transparent!important;border:0;border-bottom:2px solid #b98273;border-radius:0;padding:7px 4px 8px;color:#72505b;font-size:10px;letter-spacing:.11em}
 .header-grid div:first-child {background:transparent;border-color:#c48673}
 .header-grid div:last-child {background:transparent;border-color:#7ba9a4;color:#456d71}
@@ -91,7 +91,7 @@ h1 {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em;font-size
 #nowControl[hidden] {display:none!important}
 @media (max-width:540px) {
  main {padding-top:15px}
- header {padding:20px 15px 16px;margin-bottom:13px;border-radius:4px 3px 5px 2px}
+ header {padding:12px 15px 8px;margin-bottom:3px;border-radius:4px 3px 5px 2px}
  h1 {font-size:32px}
  .sub {font-size:12px}
  .legend {padding:10px 1px;margin-bottom:15px}
@@ -133,7 +133,7 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
 .header-viewport .header-grid{width:var(--grade-width);position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grade-gap);background:none;margin-bottom:0;transform:translateX(var(--grade-header-offset,0px))}
 .header-grid div:nth-child(2){border-color:#7ba9a4;color:#456d71}
 .header-grid div:last-child{border-color:#b8a578;color:#776644}
-.grade-scroll{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding:18px 0 5px;margin-top:-1px}
+.grade-scroll{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding:5px 0 5px;margin-top:-1px}
 .grade-scroll:focus-visible{outline:2px solid #a9584e;outline-offset:2px}
 .grade-track{width:var(--grade-width)}
 .row-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;gap:var(--grade-gap);overflow:visible;scroll-snap-type:none;padding-bottom:0}
@@ -315,6 +315,7 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
     const timestamp = now.getTime();
     const active = timestamp >= starts[0] && timestamp < lastStop;
     if (!active) {
+      grade.style.paddingTop = '5px';
       control.hidden = true;
       trace.remove();
       traceLabel.remove();
@@ -330,6 +331,7 @@ main{--grade-gap:9px;--grade-width:calc(150% + 4.5px)}
       row.hidden = !expanded && i !== currentIndex && i !== currentIndex - 1 && i !== currentIndex + 1;
       row.classList.toggle("current-row", i === currentIndex);
     });
+    grade.style.paddingTop = (!expanded && currentIndex <= 1) || currentIndex === 0 ? '18px' : '5px';
     const activeRow = rows[currentIndex];
     const nextStart = currentIndex < starts.length-1 ? starts[currentIndex+1] : lastStop;
     const fraction = Math.max(.12, Math.min(.88, (timestamp - starts[currentIndex]) / (nextStart - starts[currentIndex])));
