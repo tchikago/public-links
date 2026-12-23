@@ -174,14 +174,34 @@ html:not(.dark) .past{opacity:.77}
 #atlas button{padding:10px 8px;background:none;color:var(--gold);font-size:14px}
 #atlas .mapbar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
 #atlas #chooseMap{background:var(--ink);color:var(--bg);padding:11px 16px}
-#scene{position:relative;overflow:hidden;background:#ecd3a1;isolation:isolate}
-#scene svg{display:block;width:100%}
-#scene .zone{position:absolute;left:5%;right:5%;display:flex;align-items:center;flex-wrap:wrap;gap:5px;transform:translateY(-50%)}
-#scene strong{width:100%;letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#fff7dd}
-#scene .beach strong{color:#654526}
-#atlas .zone button{color:#243c32;background:#fff7df;font-weight:650;font-size:clamp(12px,3.4vw,18px);padding:9px}
-#viewer{overflow:hidden;touch-action:none;height:60vh;height:60dvh;position:relative;background:#82766318;cursor:grab}
-#mapImage{display:block;position:absolute;transform-origin:0 0;user-select:none;max-width:none;pointer-events:none}
+#atlas{max-width:1180px}
+#atlas h2{font-size:17px;margin:14px 0 6px}
+#atlas .stop{display:grid;grid-template-columns:30px 51px 1fr 42px;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:4px 0}
+#atlas .stop button{padding:7px 0;text-align:left;color:var(--ink);overflow-wrap:anywhere}
+#atlas .stop .saveStop{font-size:21px;text-align:center;color:var(--gold)}
+#atlas .stop small{font-size:12px;color:var(--muted);display:block;margin-top:3px;letter-spacing:0;text-transform:none}
+#atlas .stop time{font-size:14px;font-variant-numeric:tabular-nums}
+#atlas .stop b{color:var(--gold);text-align:center}
+#atlas .liveStop{background:#d88e561a}
+#atlas .liveStop time{color:var(--red,#bd4135)}
+.dark #atlas .liveStop time{color:#ffa090}
+#atlas .filters{display:flex;flex-wrap:wrap;gap:0 8px;border-bottom:1px solid var(--line)}
+#atlas .filters button{color:var(--muted);padding:11px 3px;font-size:13px}
+#atlas .filters button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px currentColor}
+#atlas select{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 4px;font:inherit;max-width:49%}
+#pins{position:absolute;inset:0;pointer-events:none}
+#atlas #pins button{pointer-events:auto;position:absolute;transform:translate(-50%,-100%);padding:5px 7px;color:white;background:#243733;box-shadow:0 1px 5px #0006;font-size:12px;max-width:118px}
+#atlas #pins button:after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#243733}
+#atlas #pins button.planPin{background:#913c18}
+#atlas #pins button[aria-pressed=true]{outline:3px solid #ffc164}
+#pins span{display:block;color:#ffdfad}
+#viewer.placing{cursor:crosshair}
+#viewer.placing #pins button{pointer-events:none}
+#atlas .mapSetup{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(min-width:880px){#atlas.withPhoto{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}#atlas.withPhoto #dayPlan{max-height:72vh;overflow:auto}}
+#atlas:not(.withPhoto){max-width:740px}
+#photo,#dayPlan{scroll-margin-top:135px}#viewer{overflow:hidden;touch-action:none;height:60vh;height:60dvh;position:relative;background:#82766318;cursor:grab}
+#mapImage{display:block;position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none;pointer-events:none}
 #atlas #zoom button{font-size:20px;min-width:44px}
 #atlas #zoom #fit{font-size:14px}
 #atlas a{color:var(--gold)}
@@ -204,35 +224,21 @@ html:not(.dark) .past{opacity:.77}
 <div id="heads"></div><div id="note" role="status"></div></div>
 <button id="eve" hidden>Virada · Main Floor · Electric Universe às 00h de 01/01 →</button><div id="timeline"><div id="rule" hidden></div><button id="fold" hidden aria-controls="scroll list"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5-5 5 5"/><path d="M5 12l5 5 5-5"/></svg></button><div id="scroll" tabindex="0" aria-label="Palcos e apresentações"></div><div id="list"></div></div>
 <section id="atlas" hidden aria-label="Mapa do festival">
-<div id="areas">
-<p><b>Pratigi · Esquema por ambiente</b><br>Sem escala ou ordem geográfica. Toque em um palco para ver os horários do dia.</p>
-<div id="scene">
-<svg viewBox="0 0 420 365" aria-hidden="true">
-<defs>
-<pattern id="surf" width="52" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q13 -7 26 0t26 0" fill="none" stroke="#e6fff4" opacity=".42"/></pattern>
-<g id="palm" fill="#133f36"><path d="M0 0Q-20 -31 -39 -5Q-20 -14 0 0Q-5 -32 18 -36Q4 -21 0 0Q28 -27 38 -3Q24 -12 0 0Q28 -1 25 25Q15 7 0 0Q-16 7 -23 25Q-27 6 0 0"/></g>
-</defs>
-<path fill="#298786" d="M0 0H420V79Q315 51 204 74T0 69Z"/>
-<path fill="url(#surf)" d="M0 0H420V69Q315 41 204 64T0 59Z"/>
-<path fill="none" stroke="#fff5cc" stroke-width="5" d="M0 69Q94 97 204 74T420 79"/>
-<text x="210" y="40" fill="#fff9dd" text-anchor="middle" letter-spacing="4" font-size="12">PRAIA DE PRATIGI</text>
-<path fill="#48755b" d="M0 198Q80 178 211 196T420 184V365H0Z"/>
-<path fill="#204a40" d="M0 286Q80 300 198 282T420 290V365H0Z"/>
-<g opacity=".68"><use href="#palm" x="382" y="208"/><use href="#palm" x="303" y="241"/><use href="#palm" x="221" y="214"/><use href="#palm" x="406" y="323"/><use href="#palm" x="345" y="350"/><use href="#palm" x="229" y="338"/></g>
-</svg>
-<div class="zone beach" style="top:38%"><strong>Beira-mar</strong><button data-stage="2">Beach Club</button><button data-stage="1">Art Boat</button></div>
-<div class="zone" style="top:65%"><strong>Coqueiral</strong><button data-stage="0">Main Floor</button></div>
-<div class="zone" style="top:89%"><strong>Mata</strong><button data-stage="4">Tropikalien</button></div>
-</div>
-<p>O mapa oficial do UP 19 está no app do festival. Para consultar a planta completa aqui, salve uma captura abaixo.</p>
-</div>
+<div class="mapSetup">
+<div id="areas"><h2>Planta do UP 19</h2><p>A planta desta edição ainda não está incluída. Importe uma captura do mapa do app oficial para marcar os palcos. As posições valem para todos os dias.</p></div>
 <div id="photo" hidden>
-<div id="viewer"><img id="mapImage" alt="Mapa do festival salvo neste aparelho" draggable="false"></div>
+<div class="mapbar"><select aria-label="Palco a marcar" id="pinStage"></select><button id="putPin">Marcar palco</button><button id="clearPin" hidden>Remover</button></div>
+<p id="pinHelp" role="status"></p><div id="viewer"><img id="mapImage" alt="Mapa do festival salvo neste aparelho" draggable="false"><div id="pins"></div></div>
 <div id="zoom" class="mapbar"><button id="minus" aria-label="Diminuir zoom">−</button><button id="fit">Ver inteiro</button><button id="plus" aria-label="Aumentar zoom">+</button></div>
 </div>
-<div class="mapbar"><button id="chooseMap">Salvar imagem do mapa</button><input type="file" id="mapFile" accept="image/png,image/jpeg,image/webp" hidden><button id="switchMap" hidden>Ver esquema</button></div>
-<p id="mapStatus" role="status">A imagem fica apenas neste navegador, disponível offline.</p>
-</section>
+<div class="mapbar"><button id="chooseMap">Salvar imagem do mapa</button><input type="file" id="mapFile" accept="image/png,image/jpeg,image/webp" hidden></div>
+<p id="mapStatus" role="status">A imagem fica apenas neste navegador, disponível offline.</p></div>
+<div id="dayPlan">
+<h2 id="planTitle"></h2>
+<div class="filters"><button id="both">Roteiro e salvos</button><button id="onlyPlan">Roteiro</button><button id="onlyHearts">♥ Salvos</button></div>
+<div id="stagePick" class="filters"></div>
+<div id="stops"></div>
+</div></section>
 <details id="guide"><summary><span class="gold">★</span> Porte · <span class="gold">✦</span> Prioridade · Toque para salvar</summary>
 <p>★ local ou de nicho · ★★ consolidado · ★★★ referência da cena ou grande alcance. Estimativa editorial. Sem estrelas indica porte ainda não avaliado. “Palco” indica o estilo geral da pista.</p>
 <p>O roteiro sugere sets por afinidade e relevância atual. ✦ destaca os essenciais. Durante a prévia, o relógio fica em 28/12 às 17h. O botão Agora leva à linha vermelha. A visão reduzida mostra o anterior, o atual estimado e o próximo. Sem término publicado, usamos o próximo início no palco em até 3h ou uma estimativa de 90 min para shows. ↳ Continuação indica o mesmo evento em outra linha, com o horário de início original. A rota fica à esquerda. Cada outra coluna traz uma opção de um palco diferente, com início até 90 minutos antes ou depois. A ordem considera proximidade, afinidade e porte. Os horários indicam o início, sem garantia de sobreposição. Os intervalos agrupam inícios, sem indicar duração. Salvos ficam neste navegador.</p>
@@ -510,7 +516,7 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.da
 for(const k of ['mode','fav','act','map'])$(k).onclick=()=>{mode=k;q.value='';reset()};
 $('grade').onclick=()=>{mode='';q.value='';reset()};q.oninput=reset;
 document.addEventListener('click',e=>{
- const b=e.target.closest('.card');if(!b)return;
+ const b=e.target.closest('.card,.saveStop');if(!b)return;
  const id=b.dataset.key;
  if(saved.has(id))saved.delete(id);else saved.add(id);
  const opened=[...document.querySelectorAll('.undated,.area')].map(el=>el.open);const x=sc.scrollLeft;render();if(mode!=='fav')document.querySelectorAll('.undated,.area').forEach((el,i)=>el.open=opened[i]);if(!sc.hidden){sc.scrollLeft=x;sync()}
@@ -526,6 +532,7 @@ function drawMap(){
  const clamp=(v,len,span)=>len<=span?(span-len)/2:Math.max(span-len,Math.min(0,v));
  dx=clamp(dx,photo.width*scale,w);dy=clamp(dy,photo.height*scale,h);
  photo.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+ if(onPhoto)positionPins();
  $('minus').disabled=scale<=1;$('plus').disabled=scale>=16
 }
 function fitMap(){
@@ -541,6 +548,8 @@ function zoomMap(ratio,x=viewer.clientWidth/2,y=viewer.clientHeight/2,mx=0,my=0)
 }
 $('plus').onclick=()=>zoomMap(1.6);$('minus').onclick=()=>zoomMap(1/1.6);$('fit').onclick=fitMap;
 viewer.onpointerdown=e=>{
+ if(!placing&&e.target?.closest?.('[data-place]'))return;
+ tap=placing&&!points.size?[e.clientX,e.clientY]:null;
  if(points.size>=2)return;
  viewer.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])
 };
@@ -550,17 +559,96 @@ function gesture(){
 }
 viewer.onpointermove=e=>{
  if(!points.has(e.pointerId))return;
+ if(tap&&Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>7)tap=null;
  const [x,y,d]=gesture();points.set(e.pointerId,[e.clientX,e.clientY]);
  const [u,v,l]=gesture();zoomMap(l/d,x,y,u-x,v-y)
 };
-viewer.onpointerup=viewer.onpointercancel=viewer.onlostpointercapture=e=>points.delete(e.pointerId);
-function selectMap(use){
- onPhoto=use;$('areas').hidden=use;$('photo').hidden=!use;
- $('switchMap').hidden=!chosen;$('switchMap').textContent=use?'Ver esquema':'Ver imagem';
- $('chooseMap').textContent=chosen?'Trocar imagem':'Salvar imagem do mapa';
- fitMap()
+viewer.onpointercancel=viewer.onlostpointercapture=e=>{points.delete(e.pointerId);tap=null};
+viewer.onpointerup=e=>{
+ points.delete(e.pointerId);
+ if(!tap||!placing)return;
+ tap=null;
+ const rect=viewer.getBoundingClientRect(),x=(e.clientX-rect.left-dx)/(photo.width*scale),y=(e.clientY-rect.top-dy)/(photo.height*scale);
+ if(x>=0&&x<=1&&y>=0&&y<=1){pins[$('pinStage').value]=[x,y];savePins()}
+};
+let pins={},pinStore='',placing=false,filterStage=-1,mapFilter='both',lastDay=-1,tap=null;
+function mapRows(){
+ const plan=primary.filter(r=>r[0]===day);
+ const timed=sets.filter(r=>r[0]===day).map(r=>({id:key(r),name:r[3],stage:r[2],r,num:plan.indexOf(r)+1,heart:saved.has(key(r))}));
+ const acts=activities.filter(([id,d])=>d===day&&saved.has('act-'+id)).map(([id,d,name])=>({id:'act-'+id,name,stage:7,num:0,heart:true}));
+ return timed.concat(acts)
 }
-$('switchMap').onclick=()=>selectMap(!onPhoto);
+function mapPanel(){
+ if(lastDay!==day){filterStage=-1;lastDay=day}
+ const all=mapRows(),route=all.filter(a=>a.num),hearts=all.filter(a=>a.heart);
+ $('planTitle').textContent=dow[day]+' · '+dateTag(day)+'  —  '+route.length+' no roteiro · '+hearts.length+' ♥';
+ for(const k of ['both','onlyPlan','onlyHearts'])$(k).setAttribute('aria-pressed',mapFilter===k&&filterStage<0);
+ $('stagePick').innerHTML=stages.map((name,i)=>{
+  const stops=all.filter(a=>a.stage===i),n=stops.filter(a=>a.num).length,h=stops.filter(a=>a.heart).length;
+  return stops.length?'<button data-place="'+i+'" aria-pressed="'+(i===filterStage)+'">'+name+(n?' · '+n:'')+(h?' ♥'+h:'')+'</button>':''
+ }).join('');
+ const rows=all.filter(a=>filterStage>=0?a.stage===filterStage:mapFilter==='onlyPlan'?a.num:mapFilter==='onlyHearts'?a.heart:a.num||a.heart);
+ $('stops').innerHTML=(filterStage>=0?'<p>'+stages[filterStage]+' · Todos os horários</p>':'')+rows.map(a=>{
+  const time=a.r?a.r[1].slice(0,2)+':'+a.r[1].slice(2):'—',live=a.r&&isToday&&active(a.r);
+  return '<div class="stop '+(live?'liveStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'">'+esc(a.name)+'<small>'+stages[a.stage]+(live?' · Agora':'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
+ }).join('')||'<p>Nenhum evento salvo para este dia.</p>';
+ if(onPhoto)drawPins()
+}
+function positionPins(){
+ for(const el of $('pins').querySelectorAll('[data-place]')){
+  const [x,y]=pins[el.dataset.place];
+  el.style.left=(dx+photo.width*scale*x)+'px';el.style.top=(dy+photo.height*scale*y)+'px'
+ }
+}
+function drawPins(){
+ const all=mapRows();
+ $('pins').innerHTML=Object.entries(pins).map(([id,[x,y]])=>{
+  const i=+id,here=all.filter(a=>a.stage===i),nums=here.filter(a=>a.num).map(a=>a.num),h=here.filter(a=>a.heart).length;
+  return '<button class="'+(nums.length?'planPin':'')+'" data-place="'+i+'" aria-pressed="'+(filterStage===i)+'" style="left:'+(dx+photo.width*scale*x)+'px;top:'+(dy+photo.height*scale*y)+'px">'+stages[i]+'<span>'+nums.join(' · ')+(h?' ♥'+h:'')+'</span></button>'
+ }).join('')
+}
+function pinTools(){
+ const i=+$('pinStage').value;
+ viewer.classList.toggle('placing',placing);
+ $('putPin').textContent=placing?'Cancelar':pins[i]?'Mover palco':'Marcar palco';
+ $('clearPin').hidden=placing||!pins[i];
+ $('pinHelp').textContent=placing?'Toque na posição de '+stages[i]+' na planta.':'Os números indicam a ordem do roteiro. ♥ indica os salvos do dia.'
+}
+function savePins(){
+ placing=false;pinTools();drawPins();
+ try{localStorage.setItem(pinStore,JSON.stringify(pins))}catch{$('pinHelp').textContent='Posições disponíveis apenas nesta sessão.'}
+}
+$('pinStage').innerHTML=stages.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
+$('pinStage').onchange=()=>{placing=false;pinTools()};
+$('putPin').onclick=()=>{placing=!placing;pinTools()};
+$('clearPin').onclick=()=>{delete pins[$('pinStage').value];savePins()};
+function locate(i){
+ if(!onPhoto)return;
+ $('pinStage').value=String(i);placing=!pins[i];pinTools();
+ if(pins[i]){
+  scale=Math.max(2,scale);dx=viewer.clientWidth/2-pins[i][0]*photo.width*scale;dy=viewer.clientHeight/2-pins[i][1]*photo.height*scale;drawMap()
+ }
+ $('photo').scrollIntoView({block:'start'})
+}
+for(const k of ['both','onlyPlan','onlyHearts'])$(k).onclick=()=>{filterStage=-1;mapFilter=k;mapPanel()};
+$('stagePick').onclick=$('pins').onclick=e=>{
+ const b=e.target.closest('[data-place]');if(!b||placing&&e.currentTarget===$('pins'))return;
+ const i=+b.dataset.place;filterStage=filterStage===i?-1:i;
+ if(onPhoto){placing=false;$('pinStage').value=String(i);pinTools()}
+ mapPanel();
+ if(e.currentTarget===$('pins'))$('dayPlan').scrollIntoView({block:'start'})
+};
+$('stops').onclick=e=>{
+ const b=e.target.closest('[data-locate]');if(!b)return;
+ const i=+b.dataset.locate;
+ if(onPhoto)locate(i);else{filterStage=i===filterStage?-1:i;mapPanel()}
+};
+function selectMap(){
+ onPhoto=true;$('areas').hidden=true;$('photo').hidden=false;
+ $('atlas').classList.toggle('withPhoto',true);
+ $('chooseMap').textContent='Trocar imagem';
+ placing=false;pinTools();drawPins();fitMap()
+}
 $('chooseMap').onclick=()=>$('mapFile').click();
 async function openPhoto(blob,save){
  const url=URL.createObjectURL(blob),probe=new Image();
@@ -569,7 +657,9 @@ async function openPhoto(blob,save){
   if(!save&&chosen){URL.revokeObjectURL(url);return}
   const old=photo.src;photo.src=url;await photo.decode();
   if(old)URL.revokeObjectURL(old);
-  chosen=true;selectMap(true)
+  chosen=true;pinStore="up19-map-"+blob.size+"-"+photo.naturalWidth+"x"+photo.naturalHeight;
+  pins={};try{if(!save)pins=JSON.parse(localStorage.getItem(pinStore))||{};else localStorage.removeItem(pinStore)}catch{}
+  selectMap()
  }catch{URL.revokeObjectURL(url);$('mapStatus').textContent='Não consegui abrir a imagem. Tente PNG ou JPG.';return}
  try{
   if(save)await (await mapCache()).put(mapKey,new Response(blob));
@@ -582,17 +672,14 @@ $('mapFile').onchange=async e=>{
  try{await openPhoto(file,true)}finally{$('chooseMap').disabled=false}
 };
 async function showMap(){
- if(loaded){if(onPhoto&&!photo.width)fitMap();return}
+ mapPanel();
+ if(loaded){if(onPhoto&&(!photo.width||photo.width>viewer.clientWidth||photo.height>viewer.clientHeight))fitMap();return}
  loaded=true;
  try{
   const res=await (await mapCache()).match(mapKey);
   if(res)await openPhoto(await res.blob(),false)
  }catch{$('mapStatus').textContent='Armazenamento offline indisponível neste navegador.'}
 }
-$('scene').onclick=e=>{
- const b=e.target.closest('[data-stage]');if(!b)return;
- mode='';q.value=stages[+b.dataset.stage];reset()
-};
 sc.onscroll=sync;window.onresize=()=>{if(mode==='map')fitMap();else{if(!sc.hidden)size();placeRule()}};render();setInterval(watch,15000);
 async function setupOffline(){
  const label=$('offline');
