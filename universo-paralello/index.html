@@ -180,6 +180,8 @@ html:not(.dark) .past{opacity:.77}
 #atlas .stop button{padding:7px 0;text-align:left;color:var(--ink);overflow-wrap:anywhere}
 #atlas .stop .saveStop{font-size:21px;text-align:center;color:var(--gold)}
 #atlas .stop small{font-size:12px;color:var(--muted);display:block;margin-top:3px;letter-spacing:0;text-transform:none}
+#atlas .stop .genre{display:block;margin-top:4px;font-size:13px;line-height:1.35;font-weight:450;color:var(--muted)}
+#atlas .stop .stars{font-size:13px;letter-spacing:.04em;margin-right:3px}
 #atlas .stop time{font-size:14px;font-variant-numeric:tabular-nums}
 #atlas .stop b{color:var(--gold);text-align:center}
 #atlas .liveStop{background:#d88e561a}
@@ -363,9 +365,14 @@ const tips={
  '5-1900-5':'KL Jay, DJ dos Racionais MC’s. Depois, siga para o Art Boat para Acid Asian às 22h.'
 };
 $('eve').onclick=()=>{day=5;render();window.scrollTo(0,0)};
+function artistInfo(r){
+ const [,,stage,,rating,genre]=r;
+ const stars=rating?'<span class="stars" aria-label="Porte '+rating+' de 3">'+'★'.repeat(rating)+'</span> ':'';
+ return '<span class="genre">'+stars+esc(genre||'Palco · '+genres[stage])+'</span>'
+}
 function card(r,repeat=false){
- const [d,t,i,a,s,g,p]=r,active=saved.has(key(r)),h=t.slice(0,2)+':'+t.slice(2);
- return '<button class="card '+(p===2?'hot':p===3?'alt':p?'chosen':'')+'" style="--c:'+colors[i]+';--day-c:'+dayColors[i]+'" data-key="'+key(r)+'" aria-pressed="'+active+'"><span class="top"><time>'+h+'</time><span class="label">'+(p===2?'✦ Prioridade':p===3?'Alternativa':p?'Rota':'')+'</span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></span>'+(d<day?'<span class="priorDate">'+dateTag(d)+' · dia anterior</span>':'')+(repeat===true?'<span class="continuation">↳ Continuação</span>':'')+'<span class="artist">'+esc(a)+'</span><span class="genre">'+(s?'<span class="stars">'+'★'.repeat(s)+'</span> ':'')+esc(g||'Palco · '+genres[i])+'</span><span class="stage">'+stages[i]+'</span>'+(mode==='mode'&&tips[key(r)]?'<span class="tip">'+esc(tips[key(r)])+'</span>':'')+'</button>'
+ const [d,t,i,a,,,p]=r,active=saved.has(key(r)),h=t.slice(0,2)+':'+t.slice(2);
+ return '<button class="card '+(p===2?'hot':p===3?'alt':p?'chosen':'')+'" style="--c:'+colors[i]+';--day-c:'+dayColors[i]+'" data-key="'+key(r)+'" aria-pressed="'+active+'"><span class="top"><time>'+h+'</time><span class="label">'+(p===2?'✦ Prioridade':p===3?'Alternativa':p?'Rota':'')+'</span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></span>'+(d<day?'<span class="priorDate">'+dateTag(d)+' · dia anterior</span>':'')+(repeat===true?'<span class="continuation">↳ Continuação</span>':'')+'<span class="artist">'+esc(a)+'</span>'+artistInfo(r)+'<span class="stage">'+stages[i]+'</span>'+(mode==='mode'&&tips[key(r)]?'<span class="tip">'+esc(tips[key(r)])+'</span>':'')+'</button>'
 }
 function sync(){
  const x=sc.scrollLeft,max=sc.scrollWidth-sc.clientWidth;
@@ -849,7 +856,7 @@ function mapPanel(){
  const rows=mapLine.filter(a=>a.r[0]<day).concat(all.filter(includeMapRow));
  $('stops').innerHTML=rows.map(a=>{
   const time=a.r?a.r[1].slice(0,2)+':'+a.r[1].slice(2):'—',focus=windowRows.findIndex(list=>list.some(item=>item.id===a.id)),live=focus===1;
-  return '<div class="stop '+(live?'liveStop':focus>=0?'nearStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'" data-minute="'+(a.r?startMinute(a.r):'')+'">'+esc(a.name)+'<small>'+(a.r&&a.r[0]<day?dateTag(a.r[0])+' · ':'')+stages[a.stage]+(focus>=0?' · '+(focus===2?'A seguir':statusNames[focus]):'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
+  return '<div class="stop '+(live?'liveStop':focus>=0?'nearStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'" data-minute="'+(a.r?startMinute(a.r):'')+'">'+esc(a.name)+(a.r?artistInfo(a.r):'')+'<small>'+(a.r&&a.r[0]<day?dateTag(a.r[0])+' · ':'')+stages[a.stage]+(focus>=0?' · '+(focus===2?'A seguir':statusNames[focus]):'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
  }).join('')||'<p>'+(mapFilter==='onlyHearts'?'Nada salvo neste palco.':mapFilter==='onlyPlan'?'Nenhuma parada do roteiro neste palco.':'Sem horários neste dia.')+'</p>';
  if(onPhoto)drawPins()
 }
