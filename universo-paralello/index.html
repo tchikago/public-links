@@ -237,6 +237,8 @@ html:not(.dark) .past{opacity:.77}
 .nearStop{background:#b48e5812}
 #atlas .nearStop small,#atlas .liveStop small{font-weight:750;color:var(--gold)}
 .priorDate{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+#shore .cueTiming{display:flex;align-items:center;gap:1.2cqw;margin-top:.28cqw;font-size:clamp(9px,2.52cqw,13px);font-variant-numeric:tabular-nums;font-weight:550;white-space:nowrap;line-height:1.08}
+#shore .cueTiming .setProgress{flex:1;min-width:10cqw;margin:0}
 #shore .who .prevDate{display:inline;font-size:.83em;font-weight:500}
 </style></head>
 <body><main>
@@ -285,7 +287,7 @@ html:not(.dark) .past{opacity:.77}
 <path d="M300 0Q254 152 300 300T344 600" fill="none" stroke="#c19d67" stroke-dasharray="3 6" stroke-width="3"/>
 <g id="travel"></g></svg>
 <div id="coastPins"></div></div>
-<p id="coastInfo">? Local a confirmar · Posições aproximadas</p>
+<p id="coastInfo">? Local a confirmar · Posições e fins de shows estimados</p>
 </div>
 </div>
 <div id="mapHeading"><h2 id="viewTitle"></h2><button id="clearStage" hidden>← Trajeto</button></div>
@@ -697,13 +699,21 @@ function setProgress(r){
  const label=elapsed+' min decorridos · faltam cerca de '+(duration-elapsed)+' min';
  return '<span class="setProgress" role="progressbar" aria-label="Progresso estimado do show" aria-valuenow="'+percent+'" aria-valuetext="'+label+'" title="'+label+'" style="--played:'+percent+'%"></span>'
 }
+function cueTiming(r,k){
+ const start=startMinute(r),end=endMinute(r);
+ const format=m=>stamp((m+1440)%1440);
+ const current=windowRows[1][0];
+ const showStart=k===2&&(!current||endMinute(current.r)!==start);
+ const text=end-start<=1?'às '+format(start):showStart?format(start)+'–'+format(end):'até '+format(end);
+ return '<span class="cueTiming">'+(k===1?setProgress(r):'')+'<span title="Fim estimado pela grade do palco">'+text+'</span></span>'
+}
 function pinEvents(i){
  if(filterStage>=0)return '';
  const items=windowRows.map((group,k)=>{
   const a=group[0];
   if(!a||!groupStage(a,i))return '';
   const name=esc(a.name.split(' · ')[0]);
-  return '<span class="cue cue'+k+'"><span class="when">'+statusNames[k]+(a.r[4]?'<span class="rank" aria-label="Porte '+a.r[4]+' de 3">'+'★'.repeat(a.r[4])+'</span>':'')+'</span><b>'+(a.num||'')+'</b><span class="who">'+name+(a.r[0]<day?' <span class="prevDate">· '+dateTag(a.r[0])+'</span>':'')+(a.heart?' ♥':'')+(k===1?setProgress(a.r):'')+'</span></span>'
+  return '<span class="cue cue'+k+'"><span class="when">'+statusNames[k]+(a.r[4]?'<span class="rank" aria-label="Porte '+a.r[4]+' de 3">'+'★'.repeat(a.r[4])+'</span>':'')+'</span><b>'+(a.num||'')+'</b><span class="who">'+name+(a.r[0]<day?' <span class="prevDate">· '+dateTag(a.r[0])+'</span>':'')+(a.heart?' ♥':'')+cueTiming(a.r,k)+'</span></span>'
  }).join('');
  return items?'<span class="lineup">'+items+'</span>':''
 }
