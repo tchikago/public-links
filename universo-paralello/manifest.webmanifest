@@ -1,0 +1,22 @@
+{
+  "name": "Universo Paralello · Pratigi 2026–27",
+  "short_name": "UP 19",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#18141d",
+  "background_color": "#18141d",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "up-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "up-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
