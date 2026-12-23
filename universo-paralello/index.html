@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f9e7cf">
 <meta name="pratigi-offline" content="1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./up-192.png"><link rel="icon" href="./up-192.png"><title>Universo Paralello 19 · Pratigi 2026/27</title>
 <script>try{if(localStorage.up19Theme==='dark')document.documentElement.classList.add('dark')}catch{}</script><style>:root{color-scheme:dark;--bg:#18141d;--ink:#fff5e9;--muted:#d2c2c2;--gold:#ffd18c;--line:#493842;--peach:#ffb484}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 75% 340px at 72% 0,#613039,transparent),linear-gradient(#30202b,transparent 390px),var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(ellipse 75% 340px at 72% 0,#613039,transparent),linear-gradient(#30202b,transparent 390px),var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1440px;margin:auto;padding:0 clamp(10px,2vw,28px) 60px}
 header{isolation:isolate;position:relative;padding:28px 0 22px;overflow:hidden}
 header svg{position:absolute;right:0;bottom:0;width:min(54%,660px);height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 32%)}
@@ -122,7 +122,7 @@ button,#nav button,.cell,.card{border-radius:3px}
 #theme{min-height:38px;padding:4px 9px;margin:-8px 0 -8px 8px;font-size:13px;color:var(--ink);font-weight:600}
 #theme:focus-visible{outline-offset:0}
 .continuation{float:right;display:inline-flex;align-items:center;gap:3px;color:#86f4e4;font-size:11px;font-weight:750;line-height:1.25;letter-spacing:0;white-space:nowrap;margin-left:4px}
-.continuation b{font:800 15px/1 system-ui}
+.continuation b{font:800 15px/1 system-ui,sans-serif}
 html:not(.dark) .continuation{color:#005750}
 .artist .continuation{margin-top:1px}
 .artist .continuation span{display:none}
@@ -132,31 +132,31 @@ html:not(.dark) .continuation{color:#005750}
 :root:not(.dark){color-scheme:light;--bg:#f6efe3;--ink:#33251f;--muted:#695448;--line:#ddcbb7;--gold:#923c13;--peach:#efb182}
 html:not(.dark) body{background:radial-gradient(ellipse 65% 285px at 80% 0,#ffcf9d,transparent),linear-gradient(#f9e7cf,transparent 340px),var(--bg)}
 html:not(.dark) header svg{filter:saturate(1.5) brightness(.75);mix-blend-mode:multiply}
-html:not(.dark) :is(h1 em,.eyebrow){color:#a34322}
-html:not(.dark) :is(.sub,#q::placeholder,#nav,.band span,.genre,.tip,.tabs button,.heart,.dash){color:var(--muted)}
+html:not(.dark) h1 em,html:not(.dark) .eyebrow{color:#a34322}
+html:not(.dark) .sub,html:not(.dark) #q::placeholder,html:not(.dark) #nav,html:not(.dark) .band span,html:not(.dark) .genre,html:not(.dark) .tip,html:not(.dark) .tabs button,html:not(.dark) .heart,html:not(.dark) .dash{color:var(--muted)}
 html:not(.dark) #offline,html:not(.dark) .experience .top,html:not(.dark) .area summary{color:#2f614e}
-html:not(.dark) :is(#stick,.planning .heading:first-child,.itinerary .cell.lead){background:var(--bg);box-shadow:none}
-html:not(.dark) :is(.planning .heading:first-child,.itinerary .cell.lead){box-shadow:6px 0 var(--bg)}
+html:not(.dark) #stick,html:not(.dark) .planning .heading:first-child,html:not(.dark) .itinerary .cell.lead{background:var(--bg);box-shadow:none}
+html:not(.dark) .planning .heading:first-child,html:not(.dark) .itinerary .cell.lead{box-shadow:6px 0 var(--bg)}
 html:not(.dark) #days button{color:var(--ink)}
 html:not(.dark) #days button[aria-pressed=true]{background:#a94423;color:#fffaf1}
-html:not(.dark) #days button:nth-child(6),html:not(.dark) :is(.itinerary,#q,.tip){border-color:var(--line)}
+html:not(.dark) #days button:nth-child(6),html:not(.dark) .itinerary,html:not(.dark) #q,html:not(.dark) .tip{border-color:var(--line)}
 html:not(.dark) .tabs button[aria-pressed=true]{color:var(--gold)}
 html:not(.dark) .card{background:#fffaf2}
 html:not(.dark) .card.chosen,html:not(.dark) .itinerary .cell.lead .card:not(.hot){background:#f3dfc6}
 html:not(.dark) .card.alt{background:#e2eadd}
 html:not(.dark) .card.hot{background:#ffd3a7}
 html:not(.dark) .itinerary .cell:not(.lead) .card{background:#fffaf2}
-html:not(.dark) :is(.label,.stars,.hot time){color:#8d3914}
+html:not(.dark) .label,html:not(.dark) .stars,html:not(.dark) .hot time{color:#8d3914}
 html:not(.dark) time{color:#4b3328}
 html:not(.dark) .card[aria-pressed=true] .heart{color:#ac321e}
-html:not(.dark) :is(.heading,.stage){color:var(--day-c,#77462e)}
+html:not(.dark) .heading,html:not(.dark) .stage{color:var(--day-c,#77462e)}
 html:not(.dark) .heading{border-color:currentColor}
 html:not(.dark) #track{background:#e5d5c2}
 html:not(.dark) #thumb{background:#a2755b}
 html:not(.dark) #nav.moved #thumb{background:#a94423!important}
 html:not(.dark) #scroll{scrollbar-color:#ae8265 #eadfcd}
 html:not(.dark) #eve{background:#f4d7b9}
-html:not(.dark) .past{opacity:.77}
+html:not(.dark) .past{opacity:.86}
 @media(hover:hover){html:not(.dark) .card:not(:disabled):hover{filter:brightness(.965)}}
 @media(max-width:680px){#theme{font-size:12px;padding:3px 5px;margin-left:2px}.eyebrow{letter-spacing:.1em}}
 #now{padding:0;background:none;color:inherit;font-size:inherit;font-variant-numeric:tabular-nums}
@@ -168,7 +168,7 @@ html:not(.dark) .past{opacity:.77}
 #rule:before{content:'';position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
 .card.crossed{position:relative;isolation:isolate}
 .card.crossed:before{content:'';position:absolute;pointer-events:none;z-index:-1;top:var(--cross);transform:translateY(-50%);left:0;right:0;height:2px;background:var(--red);opacity:.23}
-#fold{z-index:2;right:-9px;width:28px;height:28px;padding:0;display:grid;place-items:center;background:#b42c26;color:white;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+#fold{z-index:2;right:-4px;width:28px;height:28px;padding:0;display:grid;place-items:center;background:#b42c26;color:white;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
 #fold:after{content:'';position:absolute;inset:-7px}
 #fold[aria-expanded=true] path:first-child{transform:translateY(6px)}
 #fold[aria-expanded=true] path:last-child{transform:translateY(-6px)}
@@ -248,7 +248,7 @@ html:not(.dark) .past{opacity:.77}
 #shore .who .prevDate{display:inline;font-size:.83em;font-weight:500}
 .clockGrid{row-gap:0;padding:0;border:0;isolation:isolate}
 .clockGrid .cell{min-width:0;padding:0 0 5px;background:none;display:flex;align-items:stretch}
-.clockGrid .cell .card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-width:0}
+.clockGrid .cell .card{width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-width:0}
 .clockGrid .top{align-items:flex-start}
 .tickline{pointer-events:none;min-height:0;z-index:-2}
 .tickline.hour{box-shadow:inset 0 1px var(--line)}
@@ -257,7 +257,28 @@ html:not(.dark) .past{opacity:.77}
 .until{display:block;text-transform:none;letter-spacing:0;font-weight:600;font-size:11px;line-height:1.35;white-space:nowrap}
 .route .until{white-space:normal;max-width:54px}
 .clockGrid .card time:has(.until)~.label{display:none}
+.clockGrid:not(.itinerary) .hot time:has(.until)~.label{display:block;font-size:0}
+.clockGrid:not(.itinerary) .hot time:has(.until)~.label:after{content:"✦";font-size:14px}
 .clockGrid .card time:has(.until)~.heart{margin-left:auto}
+#atlas .stop{grid-template-columns:25px 61px minmax(0,1fr) 38px}
+#atlas .stop .until{white-space:normal;font-size:11px}
+#mapClock{min-width:3.2em;text-align:center}
+#pos{margin:0 4px}
+#nav button{flex-shrink:0}
+#mapTimebar button,#nav button{touch-action:manipulation}
+.clockGrid .card .label{margin-right:3px}
+.clockGrid .card .continuation b{font-family:Arial,sans-serif}
+@media(max-width:460px){
+ .route .until{font-size:10px;max-width:55px}
+ .route .card{padding-left:74px}
+ .clockGrid:not(.itinerary) .label{display:none}
+ .clockGrid:not(.itinerary) .hot .label{display:block;font-size:0}
+ .clockGrid:not(.itinerary) .hot .label:after{content:"✦";font-size:14px}
+ .clockGrid:not(.itinerary) .top{flex-wrap:nowrap}
+ #nav{gap:3px}
+ #nav button{width:30px}
+ #mapTimebar{gap:4px}
+}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 520 155" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -404,7 +425,7 @@ function sync(){
  $('thumb').style.width=100*sc.clientWidth/sc.scrollWidth+'%';$('thumb').style.marginLeft=100*x/sc.scrollWidth+'%'
 }
 function size(){
- const w=sc.clientWidth,cols=Math.min(n,Math.max(1,Math.floor((w+7)/(w<410?149:184))));step=(w+7)/cols;
+ const w=sc.clientWidth,cols=Math.min(n,Math.max(1,Math.floor((w+7)/(w<410?143:184))));step=(w+7)/cols;
  document.querySelector('main').style.setProperty('--w',step*n-7+'px');sync()
 }
 const activities=[
@@ -496,6 +517,7 @@ function placeRule(){
  if(!isToday)return;
  const box=root.getBoundingClientRect();
  const cards=Array.from(root.querySelectorAll('.card:not(.experience)'),el=>({el,r:byKey.get(el.dataset.key),rect:el.getBoundingClientRect()}));
+ if(!cards.length){$('rule').hidden=$('fold').hidden=true;return}
  const tracks=Array.from(root.querySelectorAll('.tickline'));
  let y=box.top;
  if(tracks.length){
@@ -529,7 +551,7 @@ function timedList(rows,source){
  if(source&&!q.value.trim())rows=carry(rows,source).filter(r=>minute<180||active(r)).concat(rows);
  if(!rows.length)return '';
  const [prev,current,next]=partition(rows);
- return prev.map(card).join('')+current.concat(next).map(card).join('')
+ return prev.concat(current,next).sort((a,b)=>startMinute(a)-startMinute(b)).map(card).join('')
 }
 // Shared time boundaries keep simultaneous events on one horizontal across lanes.
 function clockGrid(items,route=false){
@@ -540,7 +562,7 @@ function clockGrid(items,route=false){
  const ticks=[...times].sort((a,b)=>a-b),line=t=>ticks.indexOf(t)+1;
  const tracks=ticks.slice(1).map((t,i)=>{
   const filled=items.some(a=>a.start<t&&a.end>ticks[i]);
-  return 'minmax('+(filled?Math.max(6,(t-ticks[i])*1.55):9)+'px,auto)'
+  return 'minmax('+(filled?Math.max(6,(t-ticks[i])*1.35):9)+'px,auto)'
  });
  const marks=ticks.slice(1).map((t,i)=>'<i aria-hidden="true" data-lo="'+ticks[i]+'" data-hi="'+t+'" class="tickline'+(ticks[i]%60===0?' hour':'')+'" style="grid-area:'+(i+1)+' / 1 / '+(i+2)+' / -1"></i>').join('');
  const cells=items.map(({r,col,start,end,from,to})=>'<div class="cell'+(col===0?' lead':'')+'" data-start="'+start+'" data-end="'+end+'" style="grid-column:'+(col+1)+';grid-row:'+line(start)+' / '+line(end)+'">'+card(r,from,to)+'</div>').join('');
@@ -811,8 +833,8 @@ function cueTiming(r,k){
  const format=m=>stamp((m+1440)%1440);
  const current=windowRows[1][0];
  const showStart=k===2&&(!current||endMinute(current.r)!==start);
- const text=end-start<=1?'às '+format(start):showStart?format(start)+'–'+format(end):'até '+format(end);
- return '<span class="cueTiming">'+(k===1?setProgress(r):'')+'<span title="Fim estimado pela grade do palco">'+text+'</span></span>'
+ const text=end-start<=1||!lengths[key(r)]&&r[3]!=='Alquimia do Cacau'?'às '+format(start):showStart?format(start)+'–'+format(end):'até '+format(end);
+ return '<span class="cueTiming">'+(k===1?setProgress(r):'')+'<span title="'+(lengths[key(r)]?'Horário da grade':'Horário estimado')+'">'+text+'</span></span>'
 }
 function pinEvents(i){
  if(filterStage>=0)return '';
@@ -907,7 +929,7 @@ function mapPanel(){
  const rows=mapLine.filter(a=>a.r[0]<day).concat(all.filter(includeMapRow));
  $('stops').innerHTML=rows.map(a=>{
   const time=a.r?a.r[1].slice(0,2)+':'+a.r[1].slice(2):'—',focus=windowRows.findIndex(list=>list.some(item=>item.id===a.id)),live=focus===1;
-  return '<div class="stop '+(live?'liveStop':focus>=0?'nearStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'" data-minute="'+(a.r?startMinute(a.r):'')+'">'+esc(a.name)+(a.r?artistInfo(a.r):'')+'<small>'+(a.r&&a.r[0]<day?dateTag(a.r[0])+' · ':'')+stages[a.stage]+(focus>=0?' · '+(focus===2?'A seguir':statusNames[focus]):'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
+  return '<div class="stop '+(live?'liveStop':focus>=0?'nearStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+(a.r?endLabel(a.r):'')+'</time><button data-locate="'+a.stage+'" data-minute="'+(a.r?startMinute(a.r):'')+'">'+esc(a.name)+(a.r?artistInfo(a.r):'')+'<small>'+(a.r&&a.r[0]<day?dateTag(a.r[0])+' · ':'')+stages[a.stage]+(focus>=0?' · '+(focus===2?'A seguir':statusNames[focus]):'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
  }).join('')||'<p>'+(mapFilter==='onlyHearts'?'Nada salvo neste palco.':mapFilter==='onlyPlan'?'Nenhuma parada do roteiro neste palco.':'Sem horários neste dia.')+'</p>';
 
 }
