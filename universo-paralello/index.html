@@ -172,8 +172,6 @@ html:not(.dark) .past{opacity:.77}
 #atlas{max-width:900px;margin:auto;font-size:14px}
 #atlas p{line-height:1.45;margin:9px 0;color:var(--muted)}
 #atlas button{padding:10px 8px;background:none;color:var(--gold);font-size:14px}
-#atlas .mapbar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
-#atlas #chooseMap{background:var(--ink);color:var(--bg);padding:11px 16px}
 #atlas{max-width:1180px}
 #atlas h2{font-size:17px;margin:14px 0 6px}
 #atlas .stop{display:grid;grid-template-columns:30px 51px 1fr 42px;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:4px 0}
@@ -190,34 +188,19 @@ html:not(.dark) .past{opacity:.77}
 #atlas .filters{display:flex;flex-wrap:wrap;gap:0 8px;border-bottom:1px solid var(--line)}
 #atlas .filters button{color:var(--muted);padding:11px 3px;font-size:13px}
 #atlas .filters button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px currentColor}
-#atlas select{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 4px;font:inherit;max-width:49%}
-#pins{position:absolute;inset:0;pointer-events:none}
-#atlas #pins button{pointer-events:auto;position:absolute;transform:translate(-50%,-100%);padding:5px 7px;color:white;background:rgba(20,46,39,.72);text-shadow:0 1px 2px #102a24;font-size:12px;max-width:118px}
-#atlas #pins button:after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:rgba(20,46,39,.72)}
-#atlas #pins button.planPin{background:#913c18}
-#atlas #pins button[aria-pressed=true]{background:rgba(126,41,19,.78)}
-#pins span{display:block;color:#ffdfad}
-#viewer.placing{cursor:crosshair}
-#viewer.placing #pins button{pointer-events:none}
 #atlas .mapSetup{padding:12px 0;border-bottom:1px solid var(--line)}
-@media(min-width:880px){#atlas.withPhoto{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}#atlas.withPhoto #dayPlan{max-height:72vh;overflow:auto}}
-#atlas:not(.withPhoto){max-width:740px}
-#photo,#dayPlan{scroll-margin-top:135px}#viewer{overflow:hidden;touch-action:none;height:60vh;height:60dvh;position:relative;background:#82766318;cursor:grab}
-#mapImage{display:block;position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;max-width:none;pointer-events:none}
-#atlas #zoom button{font-size:20px;min-width:44px}
-#atlas #zoom #fit{font-size:14px}
+#dayPlan{scroll-margin-top:135px}
 #atlas a{color:var(--gold)}
-#atlas.withPhoto{display:block;width:100%;max-width:660px;margin:auto}
+#atlas{display:block;width:100%;max-width:660px;margin:auto}
 #atlas .mapSetup{padding:0;border:0}
-#atlas.withPhoto #dayPlan{max-height:none;overflow:visible}
+#atlas #dayPlan{max-height:none;overflow:visible}
 #mapTimebar,#mapHeading{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;scroll-margin-top:140px}
 #mapHeading{justify-content:space-between}
 #mapHeading h2{margin:0}
 #atlas #mapTimebar button{padding:2px 4px;min-width:32px;height:40px;font-size:25px}
 #atlas #mapTimebar #mapReset{font-size:12px;opacity:1}
 #scrub{min-width:45px;flex:1;accent-color:#bb472c}
-#atlas #chooseMap,#atlas #switchBase{background:none;color:var(--gold);padding:10px 0}
-#atlas #coastInfo,#atlas #mapStatus{font-size:12px;margin:6px 0}
+#atlas #coastInfo{font-size:12px;margin:6px 0}
 #shore{position:relative;width:100%;container-type:inline-size;isolation:isolate;overflow:hidden}
 #shore svg{display:block;width:100%}
 #atlas #shore .spot{position:absolute;left:var(--px);transform:translate(-50%,-50%);padding:0;width:5cqw;height:8cqw;background:none;overflow:visible;--pin:#193d34}
@@ -239,7 +222,6 @@ html:not(.dark) .past{opacity:.77}
 #atlas .setProgress::before,#atlas .setProgress::after{position:absolute;content:"";left:0;top:0}
 #atlas .setProgress::before{height:100%;width:var(--played);background:#ff7865;border-radius:inherit}
 #atlas .setProgress::after{left:var(--played);top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fff0cf}
-#atlas #pins .cue1 .who{flex:1;min-width:36px;overflow-wrap:anywhere}
 #shore .nowPin .placeName,#shore .spot[aria-pressed=true] .placeName{background:rgba(255,238,210,.76);color:#802912}
 #shore .placeName .order{color:inherit;font-weight:650}
 #shore .placeName .order [aria-current="step"]{color:#fff9ee;background:#922d16;text-shadow:none}
@@ -249,14 +231,9 @@ html:not(.dark) .past{opacity:.77}
 #shore .cue{padding:.52cqw 1.2cqw}
 #shore .placeName{max-width:32cqw}
 #shore .spot[data-place="1"] .placeName{max-width:29cqw}
-#shore .order,#atlas #pins .order{display:flex;justify-content:center;align-items:center;gap:.55cqw;flex-wrap:wrap;margin-top:.65cqw;font-size:clamp(10px,3.05cqw,16px);line-height:1.35;font-weight:550;font-variant-numeric:tabular-nums;color:#fff6dc}
+#shore .order{display:flex;justify-content:center;align-items:center;gap:.55cqw;flex-wrap:wrap;margin-top:.65cqw;font-size:clamp(10px,3.05cqw,16px);line-height:1.35;font-weight:550;font-variant-numeric:tabular-nums;color:#fff6dc}
 .order span{min-width:1.24em;text-align:center}
 .order [aria-current="step"]{background:#fff2cd;color:#82290c;border-radius:2px;font-weight:850}
-#atlas #pins .order{font-size:11px;gap:1px}
-#atlas #pins .order span[aria-current="step"]{color:#82290c}
-#atlas #pins .lineup{font-size:11px;padding:3px 0;color:white}
-#atlas #pins .cue{display:flex;gap:3px;color:inherit}
-#atlas #pins .cue1{color:#ffdc8d}
 .nearStop{background:#b48e5812}
 #atlas .nearStop small,#atlas .liveStop small{font-weight:750;color:var(--gold)}
 .priorDate{display:block;font-size:11px;color:var(--muted);margin-top:3px}
@@ -279,7 +256,7 @@ html:not(.dark) .past{opacity:.77}
 <div id="nav"><button id="back" aria-label="Voltar ao primeiro palco">⇤</button><button id="prev" aria-label="Palco anterior">←</button><span id="pos"></span><div id="track"><div id="thumb"></div></div><button id="next" aria-label="Próximo palco">→</button></div>
 <div id="heads"></div><div id="note" role="status"></div></div>
 <button id="eve" hidden>Virada · Main Floor · Electric Universe às 00h de 01/01 →</button><div id="timeline"><div id="rule" hidden></div><button id="fold" hidden aria-controls="scroll list"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5-5 5 5"/><path d="M5 12l5 5 5-5"/></svg></button><div id="scroll" tabindex="0" aria-label="Palcos e apresentações"></div><div id="list"></div></div>
-<section id="atlas" class="withPhoto" hidden aria-label="Mapa do festival">
+<section id="atlas" hidden aria-label="Mapa do festival">
 <div id="mapTimebar"><button id="stepBack" aria-label="Evento anterior">‹</button><b id="mapClock"></b><input id="scrub" aria-label="Horário no mapa" type="range" min="0" max="1439" step="1"><button id="stepForward" aria-label="Próximo evento">›</button><button id="mapReset"></button></div>
 <div class="mapSetup"><div id="areas">
 
@@ -310,19 +287,13 @@ html:not(.dark) .past{opacity:.77}
 <div id="coastPins"></div></div>
 <p id="coastInfo">? Local a confirmar · Posições aproximadas</p>
 </div>
-<div id="photo" hidden>
-<div class="mapbar"><select aria-label="Palco a marcar" id="pinStage"></select><button id="putPin">Marcar palco</button><button id="clearPin" hidden>Remover</button></div>
-<p id="pinHelp" role="status"></p><div id="viewer"><img id="mapImage" alt="Mapa do festival salvo neste aparelho" draggable="false"><div id="pins"></div></div>
-<div id="zoom" class="mapbar"><button id="minus" aria-label="Diminuir zoom">−</button><button id="fit">Ver inteiro</button><button id="plus" aria-label="Aumentar zoom">+</button></div>
-</div>
 </div>
 <div id="mapHeading"><h2 id="viewTitle"></h2><button id="clearStage" hidden>← Trajeto</button></div>
 <div id="dayPlan">
 <div id="stageTabs" class="filters" hidden><button id="both">Todos</button><button id="onlyPlan">Roteiro</button><button id="onlyHearts">♥ Salvos</button></div>
 
 <div id="stops"></div>
-</div><div id="mapOptions"><div class="mapbar"><button id="switchBase" hidden>Ver mapa base</button><button id="chooseMap">Importar outra planta</button><input type="file" id="mapFile" accept="image/png,image/jpeg,image/webp" hidden></div>
-<p id="mapStatus" role="status">A planta importada fica apenas neste navegador.</p></div></section>
+</div></section>
 <details id="guide"><summary><span class="gold">★</span> Porte · <span class="gold">✦</span> Prioridade · Toque para salvar</summary>
 <p>★ local ou de nicho · ★★ consolidado · ★★★ referência da cena ou grande alcance. Estimativa editorial. Sem estrelas indica porte ainda não avaliado. “Palco” indica o estilo geral da pista.</p>
 <p>O roteiro sugere sets por afinidade e relevância atual. ✦ destaca os essenciais. Durante a prévia, o relógio fica em 28/12 às 17h. O botão Agora leva à linha vermelha. A visão reduzida mostra o anterior, o atual estimado e o próximo. Sem término publicado, usamos o próximo início no palco em até 3h ou uma estimativa de 90 min para shows. ↳ Continuação indica o mesmo evento em outra linha, com o horário de início original. A rota fica à esquerda. Cada outra coluna traz uma opção de um palco diferente, com início até 90 minutos antes ou depois. A ordem considera proximidade, afinidade e porte. Os horários indicam o início, sem garantia de sobreposição. Os intervalos agrupam inícios, sem indicar duração. Salvos ficam neste navegador.</p>
@@ -588,7 +559,7 @@ function render(){
  const mapping=mode==='map';
  $('atlas').hidden=!mapping;
  $('timeline').hidden=$('guide').hidden=q.hidden=mapping;
- if(mapping){$('eve').hidden=true;showMap();return}
+ if(mapping){$('eve').hidden=true;mapPanel();return}
  if(route&&plan.length)itinerary(plan);
  else if(grid){
   const prior=isToday?stages.flatMap((_,i)=>carry(today.filter(r=>r[2]===i),sets.filter(r=>r[2]===i)).filter(r=>minute<180||active(r))):[];
@@ -651,57 +622,7 @@ document.addEventListener('click',e=>{
 });
 $('back').onclick=()=>sc.scrollTo({left:0,behavior:'smooth'});
 for(const [k,v] of [['next',1],['prev',-1]])$(k).onclick=()=>sc.scrollTo({left:step*(Math.round(sc.scrollLeft/step)+v),behavior:'smooth'});
-const viewer=$('viewer'),photo=$('mapImage'),points=new Map();
-let chosen=false,onPhoto=false,loaded=false,scale=1,dx=0,dy=0;
-const mapCache=()=>caches.open('up19-personal-map'),mapKey='./local-map-up19';
-function drawMap(){
- const w=viewer.clientWidth,h=viewer.clientHeight;
- const clamp=(v,len,span)=>len<=span?(span-len)/2:Math.max(span-len,Math.min(0,v));
- dx=clamp(dx,photo.width*scale,w);dy=clamp(dy,photo.height*scale,h);
- photo.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
- if(onPhoto)positionPins();
- $('minus').disabled=scale<=1;$('plus').disabled=scale>=16
-}
-function fitMap(){
- if(!onPhoto||mode!=='map'||!photo.naturalWidth)return;
- const size=Math.min(viewer.clientWidth/photo.naturalWidth,viewer.clientHeight/photo.naturalHeight);
- photo.width=Math.round(size*photo.naturalWidth);photo.height=Math.round(size*photo.naturalHeight);
- scale=1;dx=dy=0;drawMap()
-}
-function zoomMap(ratio,x=viewer.clientWidth/2,y=viewer.clientHeight/2,mx=0,my=0){
- const next=Math.max(1,Math.min(16,scale*ratio));
- dx=x+mx-(x-dx)*next/scale;dy=y+my-(y-dy)*next/scale;
- scale=next;drawMap()
-}
-$('plus').onclick=()=>zoomMap(1.6);$('minus').onclick=()=>zoomMap(1/1.6);$('fit').onclick=fitMap;
-let ignoreMapClick=false;
-viewer.onpointerdown=e=>{
- ignoreMapClick=placing||points.size>0;
- if(!placing&&e.target?.closest?.('[data-place]'))return;
- tap=placing&&!points.size?[e.clientX,e.clientY]:null;
- if(points.size>=2)return;
- viewer.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])
-};
-function gesture(){
- const [a,b=a]=points.values(),rect=viewer.getBoundingClientRect();
- return [(a[0]+b[0])/2-rect.left,(a[1]+b[1])/2-rect.top,Math.hypot(a[0]-b[0],a[1]-b[1])||1]
-}
-viewer.onpointermove=e=>{
- if(!points.has(e.pointerId))return;
- if(points.has(e.pointerId)&&Math.hypot(points.get(e.pointerId)[0]-e.clientX,points.get(e.pointerId)[1]-e.clientY)>3)ignoreMapClick=true;
- if(tap&&Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>7)tap=null;
- const [x,y,d]=gesture();points.set(e.pointerId,[e.clientX,e.clientY]);
- const [u,v,l]=gesture();zoomMap(l/d,x,y,u-x,v-y)
-};
-viewer.onpointercancel=viewer.onlostpointercapture=e=>{points.delete(e.pointerId);tap=null};
-viewer.onpointerup=e=>{
- points.delete(e.pointerId);
- if(!tap||!placing)return;
- tap=null;
- const rect=viewer.getBoundingClientRect(),x=(e.clientX-rect.left-dx)/(photo.width*scale),y=(e.clientY-rect.top-dy)/(photo.height*scale);
- if(x>=0&&x<=1&&y>=0&&y<=1){pins[$('pinStage').value]=[x,y];savePins()}
-};
-let pins={},pinStore='',placing=false,filterStage=-1,mapFilter='both',lastDay=-1,tap=null;
+let filterStage=-1,mapFilter='both',lastDay=-1;
 function mapRows(d=day){
  const plan=primary.filter(r=>r[0]===d);
  const timed=sets.filter(r=>r[0]===d).map(r=>({id:key(r),name:r[3],stage:r[2],r,num:plan.indexOf(r)+1,heart:saved.has(key(r))}));
@@ -711,7 +632,7 @@ function mapRows(d=day){
 }
 let scrub=null,mapTime=0,windowRows=[],mapLine=[],mapSteps=[];
 const stamp=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const groupStage=(a,i)=>a.stage===i||(!onPhoto&&i===5&&a.stage===6);
+const groupStage=(a,i)=>a.stage===i||(i===5&&a.stage===6);
 const statusNames=['Anterior','Agora','Próximo'];
 function timePanel(all){
  mapLine=all.filter(a=>a.r&&includeMapRow(a)).sort((a,b)=>minutes(a.r)-minutes(b.r));
@@ -853,7 +774,7 @@ function includeMapRow(a){
  if(mapFilter==='onlyHearts')return a.heart;
  return filterStage>=0||!!a.num
 }
-function stageName(i){return i===5&&!onPhoto?'Paralello / Chill Out':stages[i]}
+function stageName(i){return i===5?'Paralello / Chill Out':stages[i]}
 function mapPanel(){
  if(lastDay!==day){filterStage=-1;mapFilter='both';scrub=null;lastDay=day}
  const all=mapRows();
@@ -865,49 +786,16 @@ function mapPanel(){
  $('dayPlan').hidden=$('mapHeading').hidden=overview;
  for(const k of ['both','onlyPlan','onlyHearts'])$(k).setAttribute('aria-pressed',mapFilter===k);
  timePanel(all);renderCoast();
- if(overview){$('stops').innerHTML='';if(onPhoto)drawPins();return}
+ if(overview){$('stops').innerHTML='';return}
  const rows=mapLine.filter(a=>a.r[0]<day).concat(all.filter(includeMapRow));
  $('stops').innerHTML=rows.map(a=>{
   const time=a.r?a.r[1].slice(0,2)+':'+a.r[1].slice(2):'—',focus=windowRows.findIndex(list=>list.some(item=>item.id===a.id)),live=focus===1;
   return '<div class="stop '+(live?'liveStop':focus>=0?'nearStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'" data-minute="'+(a.r?startMinute(a.r):'')+'">'+esc(a.name)+(a.r?artistInfo(a.r):'')+'<small>'+(a.r&&a.r[0]<day?dateTag(a.r[0])+' · ':'')+stages[a.stage]+(focus>=0?' · '+(focus===2?'A seguir':statusNames[focus]):'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
  }).join('')||'<p>'+(mapFilter==='onlyHearts'?'Nada salvo neste palco.':mapFilter==='onlyPlan'?'Nenhuma parada do roteiro neste palco.':'Sem horários neste dia.')+'</p>';
- if(onPhoto)drawPins()
-}
-function positionPins(){
- for(const el of $('pins').querySelectorAll('[data-place]')){
-  const [x,y]=pins[el.dataset.place];
-  el.style.left=(dx+photo.width*scale*x)+'px';el.style.top=(dy+photo.height*scale*y)+'px'
- }
-}
-function drawPins(){
- $('pins').innerHTML=Object.entries(pins).map(([id,[x,y]])=>'<button data-place="'+id+'" aria-pressed="'+(filterStage===+id)+'" style="left:'+(dx+photo.width*scale*x)+'px;top:'+(dy+photo.height*scale*y)+'px">'+stages[id]+stageOrder(+id)+pinEvents(+id)+'</button>').join('')
-}
-function pinTools(){
- const i=+$('pinStage').value;
- viewer.classList.toggle('placing',placing);
- $('putPin').textContent=placing?'Cancelar':pins[i]?'Mover palco':'Marcar palco';
- $('clearPin').hidden=placing||!pins[i];
- $('pinHelp').textContent=placing?'Toque na posição de '+stages[i]+' na planta.':'Toque em um palco para ver os eventos.'
-}
-function savePins(){
- placing=false;pinTools();drawPins();
- try{localStorage.setItem(pinStore,JSON.stringify(pins))}catch{$('pinHelp').textContent='Posições disponíveis apenas nesta sessão.'}
-}
-$('pinStage').innerHTML=stages.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
-$('pinStage').onchange=()=>{placing=false;pinTools()};
-$('putPin').onclick=()=>{placing=!placing;pinTools()};
-$('clearPin').onclick=()=>{delete pins[$('pinStage').value];savePins()};
-function locate(i){
- if(!onPhoto)return;
- $('pinStage').value=String(i);placing=!pins[i];pinTools();
- if(pins[i]){
-  scale=Math.max(2,scale);dx=viewer.clientWidth/2-pins[i][0]*photo.width*scale;dy=viewer.clientHeight/2-pins[i][1]*photo.height*scale;drawMap()
- }
- $('photo').scrollIntoView({block:'start'})
+
 }
 function chooseStage(i){
  filterStage=i;mapFilter='both';
- if(onPhoto){placing=false;if(i>=0)$('pinStage').value=String(i);pinTools()}
  mapPanel();$('stops').scrollTop=0;
  if(i>=0&&window.innerHeight&&$('stageTabs').getBoundingClientRect().bottom>window.innerHeight-90){
   window.scrollBy(0,$('stageTabs').getBoundingClientRect().bottom-window.innerHeight+130)
@@ -915,62 +803,18 @@ function chooseStage(i){
 }
 $('clearStage').onclick=()=>{chooseStage(-1);$('mapTimebar').scrollIntoView({block:'start'})};
 for(const k of ['both','onlyPlan','onlyHearts'])$(k).onclick=()=>{mapFilter=k;mapPanel();$('stops').scrollTop=0};
-$('shore').onclick=$('viewer').onclick=e=>{
- if(placing||e.currentTarget===viewer&&ignoreMapClick)return;
+$('shore').onclick=e=>{
  const b=e.target.closest('[data-place]');
  const i=b?+b.dataset.place:-1;
  if(i!==-1||filterStage!==-1)chooseStage(i===filterStage?-1:i)
 };
 $('stops').onclick=e=>{
  const b=e.target.closest('[data-locate]');if(!b)return;
- const i=+b.dataset.locate;
  if(+b.dataset.minute<0){jumpToMinute(+b.dataset.minute);return}
  if(b.dataset.minute!=='')scrub=+b.dataset.minute;
- if(onPhoto){mapPanel();locate(i)}else{mapPanel();$('mapTimebar').scrollIntoView({block:'start'})}
+ mapPanel();$('mapTimebar').scrollIntoView({block:'start'})
 };
-$('switchBase').onclick=()=>{
- if(!onPhoto){selectMap();mapPanel();return}
- $('atlas').classList.toggle('customMap',false);filterStage=-1;mapFilter='both';onPhoto=false;placing=false;$('areas').hidden=false;$('photo').hidden=true;$('switchBase').textContent='Ver minha planta';mapPanel()
-};
-function selectMap(){
- $('switchBase').hidden=false;$('switchBase').textContent='Ver mapa base';
- $('atlas').classList.toggle('customMap',true);onPhoto=true;$('areas').hidden=true;$('photo').hidden=false;
- $('atlas').classList.toggle('withPhoto',true);
- $('chooseMap').textContent='Trocar imagem';
- placing=false;pinTools();drawPins();fitMap()
-}
-$('chooseMap').onclick=()=>$('mapFile').click();
-async function openPhoto(blob,save){
- const url=URL.createObjectURL(blob),probe=new Image();
- try{
-  probe.src=url;await probe.decode();
-  if(!save&&chosen){URL.revokeObjectURL(url);return}
-  const old=photo.src;photo.src=url;await photo.decode();
-  if(old)URL.revokeObjectURL(old);
-  chosen=true;pinStore="up19-map-"+blob.size+"-"+photo.naturalWidth+"x"+photo.naturalHeight;
-  pins={};try{if(!save)pins=JSON.parse(localStorage.getItem(pinStore))||{};else localStorage.removeItem(pinStore)}catch{}
-  selectMap()
- }catch{URL.revokeObjectURL(url);$('mapStatus').textContent='Não consegui abrir a imagem. Tente PNG ou JPG.';return}
- try{
-  if(save)await (await mapCache()).put(mapKey,new Response(blob));
-  $('mapStatus').textContent='Imagem salva neste navegador para uso offline. Use dois dedos para ampliar.'
- }catch{$('mapStatus').textContent='Imagem aberta, mas sem espaço ou permissão para salvar offline.'}
-}
-$('mapFile').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;e.target.value='';
- $('chooseMap').disabled=true;
- try{await openPhoto(file,true)}finally{$('chooseMap').disabled=false}
-};
-async function showMap(){
- mapPanel();
- if(loaded){if(onPhoto&&(!photo.width||photo.width>viewer.clientWidth||photo.height>viewer.clientHeight))fitMap();return}
- loaded=true;
- try{
-  const res=await (await mapCache()).match(mapKey);
-  if(res)await openPhoto(await res.blob(),false)
- }catch{$('mapStatus').textContent='Não foi possível acessar imagens locais.'}
-}
-sc.onscroll=sync;window.onresize=()=>{if(mode==='map'){if(onPhoto)fitMap();else renderCoast()}else{if(!sc.hidden)size();placeRule()}};render();setInterval(watch,15000);
+sc.onscroll=sync;window.onresize=()=>{if(mode==='map'){renderCoast()}else{if(!sc.hidden)size();placeRule()}};render();setInterval(watch,15000);
 async function setupOffline(){
  const label=$('offline');
  if(!('serviceWorker' in navigator)){label.textContent='Offline indisponível neste navegador';return}
