@@ -205,6 +205,21 @@ html:not(.dark) .past{opacity:.77}
 #atlas #zoom button{font-size:20px;min-width:44px}
 #atlas #zoom #fit{font-size:14px}
 #atlas a{color:var(--gold)}
+#shore{position:relative;margin:auto;max-width:490px;container-type:inline-size}
+#shore svg{display:block;width:100%}
+#atlas #shore .spot,#shore .historic{position:absolute;transform:translate(-50%,-50%);font-size:clamp(11px,3.6cqw,17px);line-height:1.17;white-space:nowrap;text-align:center}
+#atlas #shore .spot{background:#1f443b;color:#fff9dd;padding:2cqw 2.2cqw;box-shadow:0 2px 5px #24352a47}
+#shore .spot b{display:block;color:#fff0be;white-space:pre;font-size:.95em;margin-top:2px}
+#atlas #shore .marked{background:#a53b15}
+#atlas #shore .spot[aria-pressed=true]{outline:3px solid #ffbe57;outline-offset:2px}
+#shore .historic{background:#fff3d1ed;color:#644928;padding:4px 6px;border:1px dashed #805d35}
+#atlas .mapSetup{padding:0}
+#atlas #chooseMap,#atlas #switchBase{background:none;color:var(--gold);padding:12px 0}
+#atlas #coastInfo,#atlas #mapStatus{font-size:13px}
+#atlas #unknown button{font-weight:700;color:var(--gold)}
+#atlas #areas details{margin:10px 0}
+#atlas #areas summary{font-size:14px}
+@media(min-width:880px){#atlas.withPhoto{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 520 155" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -223,16 +238,49 @@ html:not(.dark) .past{opacity:.77}
 <div id="nav"><button id="back" aria-label="Voltar ao primeiro palco">⇤</button><button id="prev" aria-label="Palco anterior">←</button><span id="pos"></span><div id="track"><div id="thumb"></div></div><button id="next" aria-label="Próximo palco">→</button></div>
 <div id="heads"></div><div id="note" role="status"></div></div>
 <button id="eve" hidden>Virada · Main Floor · Electric Universe às 00h de 01/01 →</button><div id="timeline"><div id="rule" hidden></div><button id="fold" hidden aria-controls="scroll list"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5-5 5 5"/><path d="M5 12l5 5 5-5"/></svg></button><div id="scroll" tabindex="0" aria-label="Palcos e apresentações"></div><div id="list"></div></div>
-<section id="atlas" hidden aria-label="Mapa do festival">
+<section id="atlas" class="withPhoto" hidden aria-label="Mapa do festival">
 <div class="mapSetup">
-<div id="areas"><h2>Planta do UP 19</h2><p>A planta desta edição ainda não está incluída. Importe uma captura do mapa do app oficial para marcar os palcos. As posições valem para todos os dias.</p></div>
+<div id="areas">
+<h2>Praia de Pratigi · UP 18</h2>
+<p>Orla de 2024 com o roteiro de 2026/27. Posições aproximadas, sem escala. Toque num palco para ver os horários.</p>
+<div id="shore">
+<svg viewBox="0 0 480 600" role="img" aria-label="Orla de Pratigi em 2024. Do Circulou ao Artboat, com o camping e a praça de alimentação no interior.">
+<defs>
+<linearGradient id="sea"><stop stop-color="#86cabe"/><stop offset="1" stop-color="#237982"/></linearGradient>
+<pattern id="waves" width="24" height="78" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><path d="M8 0Q0 20 8 39T8 78" stroke="#ebfff5" stroke-width="1.6" fill="none" opacity=".27"/></pattern>
+<pattern id="grove" width="53" height="61" patternUnits="userSpaceOnUse"><g fill="#346e4e" opacity=".42"><path id="frond" d="M14 16Q-6 4 4 22Q7 15 14 16Q1 6 16 2L14 16Q20 1 28 12L14 16Q28 12 24 26L14 16Q21 29 8 30Z"/><use href="#frond" transform="translate(24 29) rotate(40 14 16)"/></g></pattern>
+<path id="land" d="M-2 -2H343Q305 130 334 248T362 442Q351 521 394 602H-2Z"/>
+</defs>
+<rect width="480" height="600" fill="url(#sea)"/><rect width="480" height="600" fill="url(#waves)"/>
+<use href="#land" fill="#f7dfad" stroke="#fff4cf" stroke-width="7"/>
+<use href="#land" transform="translate(-82)" fill="#abc387"/>
+<use href="#land" transform="translate(-82)" fill="url(#grove)"/>
+<path d="M0 10Q56 120 22 219T24 432L0 550Z" fill="#426e54"/>
+<path d="M80 33L165 55L129 200L56 186ZM48 314L154 297L186 506L78 534Z" fill="#e4e3ae" stroke="#829765" stroke-dasharray="5 3"/>
+<g stroke="#fff4d6" stroke-width="9" fill="none"><path d="M199 0Q163 156 201 320T251 600"/><path d="M0 264L183 233L268 209M204 357L75 383M177 98L263 125"/></g>
+<g fill="#254b3b" font-size="16" font-weight="700" text-anchor="middle">
+<path id="tent" d="M-18 0L0 -25L19 0H6L0 -12L-6 0Z" transform="translate(109 105)"/><text x="110" y="130">Camping</text>
+<path d="M87 216h34q-3 12-17 12t-17-12M95 212q-5-4 0-10M105 212q-5-4 0-10M115 212q-5-4 0-10" stroke="#254b3b" fill="#faf3cd" stroke-width="2"/>
+<text x="100" y="258">Praça de</text><text x="100" y="277">alimentação</text>
+<use href="#tent" x="15" y="324"/><text x="124" y="454">Camping</text>
+<text fill="#faffee" transform="translate(449 293) rotate(90)" font-size="15" letter-spacing="5">OCEANO ATLÂNTICO</text>
+</g>
+<path d="M300 0Q254 152 300 300T344 600" fill="none" stroke="#c19d67" stroke-dasharray="3 6" stroke-width="3"/>
+<g id="travel"></g></svg>
+<div id="coastPins"></div></div>
+<p id="coastInfo"></p><div id="unknown" class="filters"></div>
+<details><summary>O que mudou desde 2024?</summary>
+<p>O tour do UP 18 mostra Artboat, Main Floor e Circulou. Palco Paralello e Chill Out dividiam o espaço em 2024 e aparecem separados na grade atual.</p>
+<p>Utopia e Pista Pirata aparecem apenas como referências antigas. O UP Beach Club retoma o UP Club. O Tropikalien fica na mata. Não há confirmação de que ocupem as pistas antigas. O 303 mudou de lugar.</p>
+<p><a href="https://universoparalello.realvisionmaps.com/tour/">Tour 2024</a> · <a href="https://wegoout.com.br/noticias/universo-paralello-dicas">Ordem na praia</a> · <a href="https://gotechno.com.br/sete-palcos-universo-paralello-2026-2027/">Palcos atuais</a> · <a href="https://colorsdj.com/entrevista-ekanta-palco-303-stage-universo-paralello-19-sound-healing/">Mudança do 303</a></p>
+</details></div>
 <div id="photo" hidden>
 <div class="mapbar"><select aria-label="Palco a marcar" id="pinStage"></select><button id="putPin">Marcar palco</button><button id="clearPin" hidden>Remover</button></div>
 <p id="pinHelp" role="status"></p><div id="viewer"><img id="mapImage" alt="Mapa do festival salvo neste aparelho" draggable="false"><div id="pins"></div></div>
 <div id="zoom" class="mapbar"><button id="minus" aria-label="Diminuir zoom">−</button><button id="fit">Ver inteiro</button><button id="plus" aria-label="Aumentar zoom">+</button></div>
 </div>
-<div class="mapbar"><button id="chooseMap">Salvar imagem do mapa</button><input type="file" id="mapFile" accept="image/png,image/jpeg,image/webp" hidden></div>
-<p id="mapStatus" role="status">A imagem fica apenas neste navegador, disponível offline.</p></div>
+<div class="mapbar"><button id="switchBase" hidden>Ver mapa de 2024</button><button id="chooseMap">Importar outra planta</button><input type="file" id="mapFile" accept="image/png,image/jpeg,image/webp" hidden></div>
+<p id="mapStatus" role="status">A planta importada fica apenas neste navegador.</p></div>
 <div id="dayPlan">
 <h2 id="planTitle"></h2>
 <div class="filters"><button id="both">Roteiro e salvos</button><button id="onlyPlan">Roteiro</button><button id="onlyHearts">♥ Salvos</button></div>
@@ -578,6 +626,35 @@ function mapRows(){
  const acts=activities.filter(([id,d])=>d===day&&saved.has('act-'+id)).map(([id,d,name])=>({id:'act-'+id,name,stage:7,num:0,heart:true}));
  return timed.concat(acts)
 }
+const coastSpots=[
+ [7,295,49,'Circulou'],[0,280,128,'Main Floor'],[-1,279,206,'Utopia · 2024'],
+ [5,297,294,'Paralello / Chill Out'],[-2,319,380,'Pista Pirata · 2024'],
+ [-3,328,460,'303 · antigo'],[1,339,547,'Artboat']
+];
+function renderCoast(all){
+ const at=i=>coastSpots.find(p=>p[0]===(i===6?5:i));
+ const rows=all.filter(a=>mapFilter==='onlyHearts'?a.heart:mapFilter==='onlyPlan'?a.num:a.num||a.heart);
+ const badge=i=>{
+  const hits=rows.filter(a=>a.stage===i||(i===5&&a.stage===6));
+  const nums=hits.filter(a=>a.num).map(a=>a.num),h=hits.filter(a=>a.heart).length;
+  return [nums.join(' · '),h?'♥ '+h:''].filter(Boolean).join('  ')
+ };
+ $('coastPins').innerHTML=coastSpots.map(([i,x,y,label])=>{
+  const style='style="left:'+x/4.8+'%;top:'+y/6+'%"';
+  if(i<0)return '<span class="historic" '+style+'>'+label+'</span>';
+  const tag=badge(i),picked=filterStage===i||i===5&&filterStage===6;
+  return '<button data-place="'+i+'" class="spot '+(tag?'marked':'')+'" '+style+' aria-pressed="'+picked+'">'+label+(tag?'<b>'+tag+'</b>':'')+'</button>'
+ }).join('');
+ const route=rows.filter(a=>a.num);
+ $('travel').innerHTML=route.map((a,j)=>{
+  const p=at(a.stage),q=j&&at(route[j-1].stage);
+  if(!p||!q||p===q)return '';
+  const right=Math.max(p[1],q[1])+94+j*2;
+  return '<path d="M'+p[1]+' '+p[2]+' C'+right+' '+p[2]+' '+right+' '+q[2]+' '+q[1]+' '+q[2]+'" stroke="#a83e19" stroke-width="4" stroke-dasharray="7 5" fill="none"/>'
+ }).join('');
+ $('unknown').innerHTML=[2,3,4].map(i=>'<button data-place="'+i+'" aria-pressed="'+(filterStage===i)+'">'+['UP Beach Club','303 Stage','Tropikalien'][i-2]+(badge(i)?' · '+badge(i):'')+'</button>').join('');
+ $('coastInfo').textContent='Números do roteiro · ♥ salvos. O tracejado liga shows consecutivos e não representa um caminho. Sem posição confirmada em 2026:';
+}
 function mapPanel(){
  if(lastDay!==day){filterStage=-1;lastDay=day}
  const all=mapRows(),route=all.filter(a=>a.num),hearts=all.filter(a=>a.heart);
@@ -587,8 +664,9 @@ function mapPanel(){
   const stops=all.filter(a=>a.stage===i),n=stops.filter(a=>a.num).length,h=stops.filter(a=>a.heart).length;
   return stops.length?'<button data-place="'+i+'" aria-pressed="'+(i===filterStage)+'">'+name+(n?' · '+n:'')+(h?' ♥'+h:'')+'</button>':''
  }).join('');
- const rows=all.filter(a=>filterStage>=0?a.stage===filterStage:mapFilter==='onlyPlan'?a.num:mapFilter==='onlyHearts'?a.heart:a.num||a.heart);
- $('stops').innerHTML=(filterStage>=0?'<p>'+stages[filterStage]+' · Todos os horários</p>':'')+rows.map(a=>{
+ renderCoast(all);
+ const rows=all.filter(a=>filterStage>=0?a.stage===filterStage||(!onPhoto&&filterStage===5&&a.stage===6):mapFilter==='onlyPlan'?a.num:mapFilter==='onlyHearts'?a.heart:a.num||a.heart);
+ $('stops').innerHTML=(filterStage>=0?'<p>'+(!onPhoto&&filterStage===5?'Palco Paralello / Chill Out':stages[filterStage])+' · Todos os horários</p>':'')+rows.map(a=>{
   const time=a.r?a.r[1].slice(0,2)+':'+a.r[1].slice(2):'—',live=a.r&&isToday&&active(a.r);
   return '<div class="stop '+(live?'liveStop':'')+'"><b>'+(a.num||'')+'</b><time>'+time+'</time><button data-locate="'+a.stage+'">'+esc(a.name)+'<small>'+stages[a.stage]+(live?' · Agora':'')+(a.r?'':' · Horário a confirmar')+'</small></button><button class="saveStop" data-key="'+a.id+'" aria-label="'+(a.heart?'Remover dos salvos':'Salvar')+'" aria-pressed="'+a.heart+'">'+(a.heart?'♥':'♡')+'</button></div>'
  }).join('')||'<p>Nenhum evento salvo para este dia.</p>';
@@ -631,19 +709,25 @@ function locate(i){
  $('photo').scrollIntoView({block:'start'})
 }
 for(const k of ['both','onlyPlan','onlyHearts'])$(k).onclick=()=>{filterStage=-1;mapFilter=k;mapPanel()};
-$('stagePick').onclick=$('pins').onclick=e=>{
+$('coastPins').onclick=$('unknown').onclick=$('stagePick').onclick=$('pins').onclick=e=>{
  const b=e.target.closest('[data-place]');if(!b||placing&&e.currentTarget===$('pins'))return;
  const i=+b.dataset.place;filterStage=filterStage===i?-1:i;
  if(onPhoto){placing=false;$('pinStage').value=String(i);pinTools()}
  mapPanel();
- if(e.currentTarget===$('pins'))$('dayPlan').scrollIntoView({block:'start'})
+ if(e.currentTarget!==$('stagePick')&&window.innerWidth<880)$('dayPlan').scrollIntoView({block:'start'});
+ $('dayPlan').scrollTop=0
 };
 $('stops').onclick=e=>{
  const b=e.target.closest('[data-locate]');if(!b)return;
  const i=+b.dataset.locate;
- if(onPhoto)locate(i);else{filterStage=i===filterStage?-1:i;mapPanel()}
+ if(onPhoto)locate(i);else{filterStage=i;mapPanel();$(i>=2&&i<=4?'unknown':'shore').scrollIntoView({block:'center'})}
+};
+$('switchBase').onclick=()=>{
+ if(!onPhoto){selectMap();mapPanel();return}
+ onPhoto=false;placing=false;$('areas').hidden=false;$('photo').hidden=true;$('switchBase').textContent='Ver minha planta';mapPanel()
 };
 function selectMap(){
+ $('switchBase').hidden=false;$('switchBase').textContent='Ver mapa de 2024';
  onPhoto=true;$('areas').hidden=true;$('photo').hidden=false;
  $('atlas').classList.toggle('withPhoto',true);
  $('chooseMap').textContent='Trocar imagem';
@@ -678,7 +762,7 @@ async function showMap(){
  try{
   const res=await (await mapCache()).match(mapKey);
   if(res)await openPhoto(await res.blob(),false)
- }catch{$('mapStatus').textContent='Armazenamento offline indisponível neste navegador.'}
+ }catch{$('mapStatus').textContent='Não foi possível acessar imagens locais.'}
 }
 sc.onscroll=sync;window.onresize=()=>{if(mode==='map')fitMap();else{if(!sc.hidden)size();placeRule()}};render();setInterval(watch,15000);
 async function setupOffline(){
