@@ -234,6 +234,12 @@ html:not(.dark) .past{opacity:.77}
 #shore .cue b{font-variant-numeric:tabular-nums}
 #shore .when{font-size:clamp(8px,2.45cqw,13px);font-weight:550}
 #shore .who{overflow-wrap:anywhere}
+#shore .cue1 .who{min-width:min(23cqw,110px)}
+#atlas .setProgress{position:relative;display:block;margin:4px 0 1px;height:3px;background:rgba(43,12,6,.5);border-radius:2px}
+#atlas .setProgress::before,#atlas .setProgress::after{position:absolute;content:"";left:0;top:0}
+#atlas .setProgress::before{height:100%;width:var(--played);background:#ff7865;border-radius:inherit}
+#atlas .setProgress::after{left:var(--played);top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fff0cf}
+#atlas #pins .cue1 .who{flex:1;min-width:36px;overflow-wrap:anywhere}
 #shore .nowPin .placeName,#shore .spot[aria-pressed=true] .placeName{background:rgba(255,238,210,.76);color:#802912}
 #shore .placeName .order{color:inherit;font-weight:650}
 #shore .placeName .order [aria-current="step"]{color:#fff9ee;background:#922d16;text-shadow:none}
@@ -763,13 +769,20 @@ function stageOrder(i){
  const nums=primary.filter(r=>r[0]===day).map((r,j)=>groupStage({stage:r[2]},i)?'<span'+(windowRows[1]?.[0]?.r===r?' aria-current="step"':'')+'>'+(j+1)+'</span>':'').join('');
  return nums?'<span class="order" aria-label="Ordem no roteiro">'+nums+'</span>':''
 }
+function setProgress(r){
+ const start=startMinute(r),duration=endMinute(r)-start;
+ if(duration<=1||mapTime<start||mapTime>=start+duration)return '';
+ const elapsed=mapTime-start,percent=+(elapsed*100/duration).toFixed(2);
+ const label=elapsed+' min decorridos · faltam cerca de '+(duration-elapsed)+' min';
+ return '<span class="setProgress" role="progressbar" aria-label="Progresso estimado do show" aria-valuenow="'+percent+'" aria-valuetext="'+label+'" title="'+label+'" style="--played:'+percent+'%"></span>'
+}
 function pinEvents(i){
  if(filterStage>=0)return '';
  const items=windowRows.map((group,k)=>{
   const a=group[0];
   if(!a||!groupStage(a,i))return '';
   const name=esc(a.name.split(' · ')[0]);
-  return '<span class="cue cue'+k+'"><span class="when">'+statusNames[k]+(a.r[4]?'<span class="rank" aria-label="Porte '+a.r[4]+' de 3">'+'★'.repeat(a.r[4])+'</span>':'')+'</span><b>'+(a.num||'')+'</b><span class="who">'+name+(a.r[0]<day?' <span class="prevDate">· '+dateTag(a.r[0])+'</span>':'')+(a.heart?' ♥':'')+'</span></span>'
+  return '<span class="cue cue'+k+'"><span class="when">'+statusNames[k]+(a.r[4]?'<span class="rank" aria-label="Porte '+a.r[4]+' de 3">'+'★'.repeat(a.r[4])+'</span>':'')+'</span><b>'+(a.num||'')+'</b><span class="who">'+name+(a.r[0]<day?' <span class="prevDate">· '+dateTag(a.r[0])+'</span>':'')+(a.heart?' ♥':'')+(k===1?setProgress(a.r):'')+'</span></span>'
  }).join('');
  return items?'<span class="lineup">'+items+'</span>':''
 }
