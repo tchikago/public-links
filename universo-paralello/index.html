@@ -44,7 +44,7 @@ small{display:block;font-size:10px;margin-top:4px;opacity:.85}
 .artist,.genre,.tip,.stage{display:block}.artist{font-weight:750;font-size:18px;letter-spacing:-.02em;margin:7px 0 5px;line-height:1.17}
 .genre,.tip{font-size:13px;color:#deced0;line-height:1.4}.stars{font-size:12px;white-space:nowrap}.cell .stage{display:none}
 .route{max-width:780px;margin:auto}.route .card{position:relative;padding:14px 42px 14px 89px}.route time{position:absolute;left:15px;top:16px}.route .heart{position:absolute;right:14px;top:16px}.route .label{margin:0}.route .artist{margin-top:2px}.stage{color:var(--c);font-size:12px;font-weight:700;margin-top:5px}.tip{margin-top:8px;border-top:1px solid #ffffff23;padding-top:7px}
-#note{max-width:780px;margin:10px auto 2px}.empty{text-align:center;padding:30px 0;color:var(--muted)}.past{opacity:.7}#now,#eve{color:var(--gold);padding:10px;background:#382631;font-size:13px;margin-top:7px}#eve{width:100%}
+#note{max-width:780px;margin:10px auto 2px}.empty{text-align:center;padding:30px 0;color:var(--muted)}.past{opacity:.7}#eve{color:var(--gold);padding:10px;background:#382631;font-size:13px;margin-top:7px}#eve{width:100%}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
 @media(hover:hover){button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #ffc191}}
 @media(max-width:680px){
@@ -95,7 +95,7 @@ button,#nav button,.cell,.card{border-radius:3px}
 .dash{display:block;padding:12px;color:#907f86}
 #guide{margin:12px 0}#guide summary{color:var(--muted)}
 #nav button{background:transparent}#nav{margin-top:3px}
-#now{margin:4px 0;padding:4px 10px}
+
 .empty{padding:22px 6px}.activities h2{margin:14px 0 8px}
 .undated{margin:20px 0 12px;border-top:1px solid var(--line);padding:12px 0}
 .undated>summary{color:var(--gold);font-size:15px;font-weight:650}
@@ -151,18 +151,23 @@ html:not(.dark) #track{background:#e5d5c2}
 html:not(.dark) #thumb{background:#a2755b}
 html:not(.dark) #nav.moved #thumb{background:#a94423!important}
 html:not(.dark) #scroll{scrollbar-color:#ae8265 #eadfcd}
-html:not(.dark) :is(#now,#eve){background:#f4d7b9}
+html:not(.dark) #eve{background:#f4d7b9}
 html:not(.dark) .past{opacity:.77}
 @media(hover:hover){html:not(.dark) .card:not(:disabled):hover{filter:brightness(.965)}}
 @media(max-width:680px){#theme{font-size:12px;padding:3px 5px;margin-left:2px}.eyebrow{letter-spacing:.1em}}
-#moment{display:flex;gap:8px;align-items:center;font-size:12px;padding:3px 0;border-bottom:1px solid var(--line)}
-#moment #now,#fold{background:none;color:var(--ink);margin:0;padding:7px 2px;font-size:12px}
-#fold{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
-#preview{font-weight:600;color:var(--muted)}
-.trace{position:relative;display:flex;align-items:center;height:25px;background:linear-gradient(#cf302c,#cf302c) center/100% 2px no-repeat}
-#scroll .trace{width:var(--w)}
-.trace span{position:sticky;left:0;color:white;background:#b82722;font-weight:750;font-size:12px;padding:2px 7px;font-variant-numeric:tabular-nums;z-index:2}
-@media(max-width:365px){#moment{gap:4px}#moment,#moment #now,#fold{font-size:11px}}
+#now{padding:0;background:none;color:inherit;font-size:inherit;font-variant-numeric:tabular-nums}
+#timeline{position:relative;isolation:isolate;display:flow-root;--red:#c32f2a}
+.dark #timeline{--red:#ff6960}
+#scroll,#list{position:relative;z-index:1}
+#rule,#fold{position:absolute;top:var(--y);transform:translateY(-50%)}
+#rule{left:-7px;right:-7px;height:2px;background:var(--red);pointer-events:none}
+#rule:before{content:'';position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
+.card.crossed{position:relative;isolation:isolate}
+.card.crossed:before{content:'';position:absolute;pointer-events:none;z-index:-1;top:var(--cross);transform:translateY(-50%);left:0;right:0;height:2px;background:var(--red);opacity:.23}
+#fold{z-index:2;right:-9px;width:28px;height:28px;padding:0;display:grid;place-items:center;background:#b42c26;color:white;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+#fold:after{content:'';position:absolute;inset:-7px}
+#fold[aria-expanded=true] path:first-child{transform:translateY(6px)}
+#fold[aria-expanded=true] path:last-child{transform:translateY(-6px)}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 520 155" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -174,13 +179,13 @@ html:not(.dark) .past{opacity:.77}
 <path d="M335 105h102m-85 6h68m-58 6h43m-32 6h24m-18 6h12" stroke-width="2"/>
 </g><g fill="#ffe3b7"><path transform="translate(212 54) scale(1)" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/><path transform="translate(295 25) scale(0.55)" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/><path transform="translate(480 63) scale(0.8)" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/><path transform="translate(134 78) scale(0.5)" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/><path transform="translate(451 18) scale(0.46)" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/></g></svg><div class="eyebrow">Pratigi · Bahia &nbsp; / &nbsp; 2026–27<button type="button" id="theme" aria-label="Tema escuro">☾ Escuro</button></div>
 <h1>Universo <em>Paralello</em></h1>
-<p class="sub">27 dez — 03 jan &nbsp; · &nbsp; Horário da Bahia <span id="offline" role="status">Preparando acesso offline…</span></p></header>
+<p class="sub">27 dez — 03 jan &nbsp; · &nbsp; <button id="now" title="Ir ao horário atual"><span id="preview">Simulação · </span><span id="clock"></span> na Bahia</button> <span id="offline" role="status">Preparando acesso offline…</span></p></header>
 
 
 <div id="stick"><div id="days" role="group" aria-label="Dia do festival"></div><div class="tools"><div class="tabs"><button id="mode" aria-pressed="true">✦ Roteiro</button><button id="grade" aria-pressed="false">Grade</button><button id="act" aria-pressed="false">Atividades</button><button id="fav" aria-pressed="false">♡ Salvos</button></div><input type="search" id="q" placeholder="Buscar artista, estilo ou palco" aria-label="Buscar na aba selecionada"></div>
-<div id="moment" hidden><button id="now">Agora</button><span id="preview">Simulação</span><button id="fold">Mostrar dia inteiro</button></div><div id="nav"><button id="back" aria-label="Voltar ao primeiro palco">⇤</button><button id="prev" aria-label="Palco anterior">←</button><span id="pos"></span><div id="track"><div id="thumb"></div></div><button id="next" aria-label="Próximo palco">→</button></div>
+<div id="nav"><button id="back" aria-label="Voltar ao primeiro palco">⇤</button><button id="prev" aria-label="Palco anterior">←</button><span id="pos"></span><div id="track"><div id="thumb"></div></div><button id="next" aria-label="Próximo palco">→</button></div>
 <div id="heads"></div><div id="note" role="status"></div></div>
-<button id="eve" hidden>Virada · Main Floor · Electric Universe às 00h de 01/01 →</button><div id="scroll" tabindex="0" aria-label="Palcos e apresentações"></div><div id="list"></div>
+<button id="eve" hidden>Virada · Main Floor · Electric Universe às 00h de 01/01 →</button><div id="timeline"><div id="rule" hidden></div><button id="fold" hidden aria-controls="scroll list"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5-5 5 5"/><path d="M5 12l5 5 5-5"/></svg></button><div id="scroll" tabindex="0" aria-label="Palcos e apresentações"></div><div id="list"></div></div>
 <details id="guide"><summary><span class="gold">★</span> Porte · <span class="gold">✦</span> Prioridade · Toque para salvar</summary>
 <p>★ local ou de nicho · ★★ consolidado · ★★★ referência da cena ou grande alcance. Estimativa editorial. Sem estrelas indica porte ainda não avaliado. “Palco” indica o estilo geral da pista.</p>
 <p>O roteiro sugere sets por afinidade e relevância atual. ✦ destaca os essenciais. Durante a prévia, o relógio fica em 28/12 às 17h. O botão Agora leva à linha vermelha. A visão reduzida mostra o anterior, o atual estimado e o próximo. Sem término publicado, usamos o próximo início no palco em até 3h ou uma estimativa de 90 min para shows. ↳ Continuação indica o mesmo evento em outra linha, com o horário de início original. A rota fica à esquerda. Cada outra coluna traz uma opção de um palco diferente, com início até 90 minutos antes ou depois. A ordem considera proximidade, afinidade e porte. Os horários indicam o início, sem garantia de sobreposição. Os intervalos agrupam inícios, sem indicar duração. Salvos ficam neste navegador.</p>
@@ -285,37 +290,61 @@ function columns(labels){
  document.querySelector('main').style.setProperty('--n',n);
  heads.innerHTML='<div class="grid">'+labels.map(([label,color])=>'<div class="heading" style="--c:'+color+';--day-c:'+(dayColors[colors.indexOf(color)]||'#77462e')+'">'+label+'</div>').join('')+'</div>';
 }
-let compact=true,minute=0,isToday=false,focusDay=false;
+let canFold=false,compact=true,minute=0,isToday=false,focusDay=false;
 function timeState(){
  const now=clock();
  isToday=Math.floor(now)===day;
  minute=Math.floor((now-Math.floor(now))*1440+0.000001);
  focusDay=isToday&&compact&&!q.value.trim();
- $('moment').hidden=!isToday;
+ canFold=false;
  $('preview').hidden=realClock()>=0;
- $('fold').textContent=focusDay?'Mostrar dia inteiro':'Recolher programação';
+ $('fold').title=focusDay?'Mostrar dia inteiro':'Recolher programação';
  $('fold').setAttribute('aria-expanded',String(!focusDay));
- $('fold').hidden=!!q.value.trim();
- $('now').textContent='Agora · '+hhmm();
+ $('fold').setAttribute('aria-label',$('fold').title);
+ $('clock').textContent=hhmm();
 }
 function hhmm(){return [Math.floor(minute/60),minute%60].map(n=>String(n).padStart(2,'0')).join(':')}
-function trace(){return '<div class="trace"><span>'+hhmm()+'</span></div>'}
-function active(r){
+function endMinute(r){
  const start=minutes(r);
- if(start>minute)return false;
- if(r[2]===7)return minute===start||(r[3]==='Alquimia do Cacau'&&minute<720);
+ if(r[2]===7)return r[3]==='Alquimia do Cacau'?720:start+1;
  const next=sets.find(v=>v[0]===r[0]&&v[2]===r[2]&&minutes(v)>start);
- return minute<(next&&minutes(next)-start<=180?minutes(next):start+90)
+ return next&&minutes(next)-start<=180?minutes(next):start+90
+}
+function active(r){return minutes(r)<=minute&&minute<endMinute(r)}
+const byKey=new Map(sets.map(r=>[key(r),r]));
+function placeRule(){
+ const root=$('timeline');
+ $('rule').hidden=!isToday;
+ $('fold').hidden=!isToday||!canFold||!!q.value.trim();
+ if(!isToday)return;
+ const box=root.getBoundingClientRect();
+ const cards=Array.from(root.querySelectorAll('.card:not(.experience)'),el=>({el,r:byKey.get(el.dataset.key),rect:el.getBoundingClientRect()}));
+ const anchors=mode==='mode'?cards.filter(c=>c.el.matches('.cell:first-child .card')):cards;
+ const current=anchors.find(c=>active(c.r));
+ const next=anchors.filter(c=>minutes(c.r)>minute).sort((a,b)=>minutes(a.r)-minutes(b.r))[0];
+ let y=next?next.rect.top:anchors.at(-1)?.rect.bottom??box.top;
+ if(current){
+  const {r,rect}=current;
+  y=rect.top+rect.height*(minute-minutes(r))/(endMinute(r)-minutes(r));
+ }
+ y=Math.max(box.top+2,Math.min(box.bottom-2,y));
+ root.style.setProperty('--y',(y-box.top)+'px');
+ for(const {el,rect} of cards){
+  const hit=y>=rect.top&&y<=rect.bottom;
+  el.classList.toggle('crossed',hit);
+  if(hit)el.style.setProperty('--cross',(y-rect.top)+'px');
+ }
 }
 function partition(rows){
  const past=[],live=[],future=[];
  rows.forEach(r=>(minutes(r)>minute?future:active(r)?live:past).push(r));
+ if(past.length>1||future.length>1)canFold=true;
  return [focusDay?past.slice(-1):past,live,focusDay?future.slice(0,1):future]
 }
 function timedList(rows){
  if(!isToday||!rows.length)return rows.map(card).join('');
  const [prev,current,next]=partition(rows);
- return prev.map(card).join('')+trace()+current.concat(next).map(card).join('')
+ return prev.map(card).join('')+current.concat(next).map(card).join('')
 }
 function nowGrid(rows,ids){
  const parts=ids.map(id=>partition(rows.filter(r=>r[2]===id)));
@@ -323,7 +352,7 @@ function nowGrid(rows,ids){
  if(!parts.some(p=>p[idx].length))return '';
  return (title?'<div class="band"><span>'+title+'</span></div>':'')+'<div class="grid">'+parts.map(p=>'<div class="cell">'+p[idx].map(card).join('')+'</div>').join('')+'</div>';
  }
- return line(0,'Anterior')+trace()+line(1,'')+line(2,'Próximo');
+ return line(0,'Anterior')+line(1,'')+line(2,'Próximo');
 }
 function watch(){
  const now=clock(),d=Math.floor(now);
@@ -339,6 +368,7 @@ function itinerary(rows){
   const current=rows.findIndex(row=>active(row[0]));
   const next=rows.findIndex(row=>minutes(row[0])>minute);
   at=current>=0?current:next>=0?next:rows.length;
+  canFold=at>1||rows.filter(row=>minutes(row[0])>minute).length>1;
   if(focusDay){
    const before=rows.slice(0,at).slice(-1);
    if(!before.length&&current===0){
@@ -357,7 +387,7 @@ function itinerary(rows){
  }
  const count=Math.max(2,...rows.map(row=>row.length));
  columns(Array.from({length:count},(_,i)=>i?['Alternativa '+i,'#dfc9c0']:['Rota principal','#ffd18c']));
- sc.innerHTML=rows.map((row,j)=>(j===at?trace():'')+'<div class="grid itinerary">'+Array.from({length:count},(_,i)=>'<div class="cell">'+(row[i]?slot(row[i]):'<span class="dash" aria-label="Sem outra opção próxima">–</span>')+'</div>').join('')+'</div>').join('')+(at===rows.length?trace():'');
+ sc.innerHTML=rows.map(row=>'<div class="grid itinerary">'+Array.from({length:count},(_,i)=>'<div class="cell">'+(row[i]?slot(row[i]):'<span class="dash" aria-label="Sem outra opção próxima">–</span>')+'</div>').join('')+'</div>').join('');
 }
 const matches=(r,term)=>norm([r[3],r[5]||genres[r[2]],stages[r[2]]].join(' ')).includes(term);
 function render(){
@@ -383,6 +413,7 @@ function render(){
  else if(grid){
   const ids=stages.map((_,i)=>i).filter(i=>today.some(r=>r[2]===i));
   columns(ids.map(i=>[stages[i],colors[i]]));
+  if(isToday&&!focusDay)ids.forEach(id=>partition(today.filter(r=>r[2]===id)));
   let html='';
   if(focusDay)html=nowGrid(today,ids);
   else for(let h=0;h<24;h+=3){
@@ -390,7 +421,7 @@ function render(){
    const gridFor=records=>records.length?'<div class="grid">'+ids.map(i=>'<div class="cell">'+records.filter(r=>r[2]===i).map(card).join('')+'</div>').join('')+'</div>':'';
    const here=isToday&&Math.floor(minute/180)===h/3;
    if(block.length||here)html+='<div class="band"><span>'+String(h).padStart(2,'0')+'h – '+String(h+3).padStart(2,'0')+'h</span></div>';
-   html+=here?gridFor(block.filter(r=>minutes(r)<=minute&&!active(r)))+trace()+gridFor(block.filter(r=>minutes(r)>minute||active(r))):gridFor(block);
+   html+=gridFor(block);
   }
   sc.innerHTML=html;
  }else{
@@ -401,7 +432,7 @@ function render(){
   $('list').innerHTML=(hasDate?'':'<div class="empty">'+empty+'</div>')+(dated?'<div class="route">'+dated+'</div>':'')+extras;
  }
  if(grid){sc.scrollLeft=0;size()}
- tick()
+ tick();placeRule()
 }
 function tick(){
  if(!isToday||Math.floor(realClock())>7)return;
@@ -410,8 +441,18 @@ function tick(){
  if(r)el.classList.toggle('past',minutes(r)<minute&&!active(r))
  })
 }
-$('now').onclick=()=>{const target=document.querySelector('.trace');if(target)window.scrollBy(0,target.getBoundingClientRect().top-$('stick').offsetHeight-10)};
-$('fold').onclick=()=>{compact=!compact;render();if(!compact)$('now').onclick();else $('stick').scrollIntoView()};
+$('now').onclick=()=>{
+ const d=Math.floor(clock());
+ if(d<0||d>7)return;
+ if(day!==d){day=d;render()}
+ window.scrollBy(0,$('rule').getBoundingClientRect().top-($('stick').offsetHeight+window.innerHeight)/2)
+};
+$('fold').onclick=()=>{
+ const y=$('rule').getBoundingClientRect().top,x=sc.scrollLeft;
+ compact=!compact;render();
+ if(!sc.hidden){sc.scrollLeft=x;sync()}
+ window.scrollBy(0,$('rule').getBoundingClientRect().top-y)
+};
 function reset(){render();if($('stick').getBoundingClientRect().top<=0)$('stick').scrollIntoView()}
 $('days').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.day;reset()}};
 for(const k of ['mode','fav','act'])$(k).onclick=()=>{mode=k;q.value='';reset()};
@@ -425,7 +466,7 @@ document.addEventListener('click',e=>{
 });
 $('back').onclick=()=>sc.scrollTo({left:0,behavior:'smooth'});
 for(const [k,v] of [['next',1],['prev',-1]])$(k).onclick=()=>sc.scrollTo({left:step*(Math.round(sc.scrollLeft/step)+v),behavior:'smooth'});
-sc.onscroll=sync;window.onresize=()=>{if(!sc.hidden)size()};render();setInterval(watch,15000);
+sc.onscroll=sync;window.onresize=()=>{if(!sc.hidden)size();placeRule()};render();setInterval(watch,15000);
 async function setupOffline(){
  const label=$('offline');
  if(!('serviceWorker' in navigator)){label.textContent='Offline indisponível neste navegador';return}
