@@ -333,15 +333,22 @@ body.editing{overflow:hidden}
 #mapTimebar[hidden],.pick,[data-browse]{display:none!important}
 .card,.card.experience{cursor:pointer}.heartButton{position:relative}.heartButton:after{content:"";position:absolute;inset:-8px}#mapTimebar{justify-content:center}
 header .eyebrow,.prefs,.prefs label{display:flex;align-items:center}
-header .eyebrow{justify-content:space-between;gap:4px;margin:-6px 0 3px;line-height:1.45}
-.prefs{gap:7px;flex:none;letter-spacing:0;text-transform:none}
-.prefs label{position:relative;color:var(--leaf);background:var(--panel);border-radius:5px}
-.prefs svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.65;fill:none;left:8px;position:absolute;pointer-events:none}
-.prefs label:after{content:'';pointer-events:none;position:absolute;right:10px;top:42%;width:5px;height:5px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
-.prefs #language,.prefs #theme{appearance:none;-webkit-appearance:none;display:block;min-height:38px;padding:0 23px 0 28px;font:650 13px/1.25 system-ui,sans-serif;cursor:pointer;background:none;border:0;margin:0;color:inherit;border-radius:5px}
+header .eyebrow{justify-content:space-between;gap:4px;margin:-7px 0 1px;line-height:1.45}
+.prefs{gap:10px;flex:none;letter-spacing:0;text-transform:none}
+.prefs label{position:relative;color:#104f48}
+.dark .prefs label{color:#c0ecdb}
+.prefs svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.65;fill:none;left:1px;position:absolute;pointer-events:none}
+.prefs label:after{content:'';pointer-events:none;position:absolute;right:3px;top:41%;width:4px;height:4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.prefs #language,.prefs #theme{appearance:none;-webkit-appearance:none;display:block;min-height:40px;padding:0 14px 0 19px;font:550 12.5px/1.25 system-ui,sans-serif;cursor:pointer;background:none;border:0;margin:0;color:inherit;border-radius:3px}
+.prefs label:hover{color:var(--ink)}
 .prefs option{color:var(--ink);background:var(--panel)}
-@media(max-width:480px){.season{display:block}.prefs{gap:5px}.prefs #language,.prefs #theme{font-size:12px;padding-left:25px;padding-right:19px}.prefs svg{left:6px}.prefs label:after{right:8px}header .eyebrow{font-size:10px;letter-spacing:.05em}}
-@media(max-width:355px){.prefs svg{display:none}.prefs #language,.prefs #theme{padding-left:7px}.tabs button,.tabs button[aria-pressed=true]{font-size:10.4px}}
+.tools #q{appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145d51' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.8'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 11px center/17px 17px;border:1px solid var(--line);border-radius:5px;font-size:16px;line-height:20px;padding:7px 10px 7px 36px;margin:4px 0}
+.dark .tools #q{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5e7cc' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.8'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E")}
+html .tools #q:focus{outline:1px solid var(--leaf);outline-offset:0;border-color:var(--leaf)}
+.tools #q::placeholder{opacity:1}
+.tools{border-bottom:none}
+@media(max-width:480px){.season{display:block}.prefs{gap:9px}.prefs #language,.prefs #theme{font-size:12px}header .eyebrow{font-size:10px;letter-spacing:.05em}}
+@media(max-width:355px){.prefs{gap:6px}.prefs #language,.prefs #theme{font-size:11.5px}.tabs button,.tabs button[aria-pressed=true]{font-size:10.4px}}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 520 155" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
