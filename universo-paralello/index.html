@@ -3731,7 +3731,7 @@ function sharePlan(){
  $('panelBody').append(invitation);translateUI();
  const status=t=>$('shareStatus').textContent=tr(t);
  function link(){
-  if(!$('withExtras').checked)return 'https://up19.pages.dev/#r='+($('fullRoute').checked?'zthiago':'sabe');
+  if(!$('withExtras').checked)return 'https://up19.pages.dev/#r='+($('fullRoute').checked?'thiago':'sabe');
   const hash=packPlan({notes:hasNotes&&$('withNotes').checked,extras:$('withExtras').checked});
   unpackPlan(hash);
   return 'https://up19.pages.dev/'+hash
