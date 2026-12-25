@@ -1,13 +1,14 @@
-const CACHE='pratigi-up19-20261223-v1';
+const CACHE='pratigi-up19-20261223-v2';
 const root=new URL('./',self.location.href).href;
 const assets=['manifest.webmanifest','up-192.png','up-512.png'].map(name=>root+name);
 async function refresh(cache){
- const response=await fetch(root+'index.html',{cache:'no-store'});
+ const response=await fetch(root,{cache:'no-store'});
  if(!response.ok||!(response.headers.get('content-type')||'').includes('text/html'))throw Error('HTTP '+response.status);
  const html=await response.clone().text();
  if(!html.includes('name="pratigi-offline"')||!html.includes('</html>'))throw Error('Página incompleta');
- await cache.put(root,response.clone());
- return response;
+ const page=new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}});
+ await cache.put(root,page.clone());
+ return page;
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
