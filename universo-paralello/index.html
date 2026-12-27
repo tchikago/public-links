@@ -218,7 +218,7 @@ html:not(.dark) .past{opacity:.86}
 #atlas .mapSetup{padding:12px 0;border-bottom:1px solid var(--line)}
 #dayPlan{scroll-margin-top:135px}
 #atlas a{color:var(--gold)}
-#atlas{display:block;width:100%;max-width:660px;margin:auto}
+#atlas{display:block;width:100%;max-width:660px;margin:auto;overflow-anchor:none}
 #atlas .mapSetup{padding:0;border:0}
 #atlas #dayPlan{max-height:none;overflow:visible}
 #mapTimebar,#mapHeading{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;scroll-margin-top:140px}
@@ -491,11 +491,12 @@ html .tools #q:focus{outline:1px solid var(--leaf);outline-offset:0;border-color
 <g fill="#254b3b" font-size="13.5" font-weight="700" text-anchor="middle" stroke="#e0e5b9" stroke-width="3" paint-order="stroke">
 <text x="108" y="220">Espaço Cura</text><circle cx="258" cy="240" r="3.6" fill="#58794d" stroke="#fff4d6" stroke-width="1.5"/><text x="245" y="244" text-anchor="end">Multiétnico</text>
 <text x="96" y="287">Espaço das Mulheres</text>
-<text x="109" y="325">Info Point</text><text x="102" y="342" font-size="12">Hidratação</text>
-<text x="94" y="418">Posto médico</text>
-<path d="M89 402v-14h7v14m-11-7h15" stroke="#a33118" stroke-width="3" fill="none"/>
+<text x="109" y="325">Info Point</text><text x="102" y="365" font-size="12">Hidratação</text>
+<text x="94" y="437">Posto médico</text>
+<text x="144" y="466" font-size="12">Banheiros</text>
+<path d="M89 421v-14h7v14m-11-7h15" stroke="#a33118" stroke-width="3" fill="none"/>
 <path d="M-18 0L0 -25L19 0H6L0 -12L-6 0Z" transform="translate(112 516)" stroke="none"/><text x="112" y="541">Camping</text>
-<circle cx="279" cy="555" r="3.6" fill="#58794d" stroke="#fff4d6" stroke-width="1.5"/><text x="265" y="559" text-anchor="end">Comida (Oeste)</text>
+<circle cx="279" cy="575" r="3.6" fill="#58794d" stroke="#fff4d6" stroke-width="1.5"/><text x="265" y="579" text-anchor="end">Comida (Oeste)</text>
 <text x="160" y="723" font-size="12">Banheiros Art Boat</text>
 <text x="413" y="282" fill="#d9f5ed" stroke="#347f7b" font-size="11.5">Playground</text><text x="413" y="296" fill="#d9f5ed" stroke="#347f7b" font-size="11.5">Aquático</text>
 </g>
@@ -1118,8 +1119,8 @@ $('mapReset').onclick=returnToNow;
 
 const coastSpots=[
  [4,277,49,'Tropikalien'],[3,284,142,'303'],[7,302,249,'Circulou'],
- [0,276,371,'Main Floor'],[2,283,488,'Beach Club'],
- [5,286,622,'Paralello / Chill Out'],[1,291,690,'Art Boat']
+ [0,276,360,'Main Floor'],[2,283,505,'Beach Club'],
+ [5,286,629,'Paralello / Chill Out'],[1,291,690,'Art Boat']
 ];
 function stageOrder(i){
  if(filterStage>=0)return '';
@@ -1245,14 +1246,22 @@ function mapPanel(){
  }).join('')||'<p>'+(mapFilter==='onlyHearts'?'Nada salvo neste palco.':mapFilter==='onlyPlan'?'Nenhuma parada do roteiro neste palco.':'Sem horários neste dia.')+'</p>';
 
 }
-function chooseStage(i){
+function scrollMapStart(){
+ const top=$('atlas').getBoundingClientRect().top+window.scrollY-$('stick').getBoundingClientRect().height-6;
+ window.scrollTo(0,Math.max(0,top))
+}
+function chooseStage(i,fromMap=true){
+ const oldTop=$('shore').getBoundingClientRect().top;
  filterStage=i;mapFilter='both';
  mapPanel();$('stops').scrollTop=0;
- if(i>=0&&window.innerHeight&&$('stageTabs').getBoundingClientRect().bottom>window.innerHeight-90){
-  window.scrollBy(0,$('stageTabs').getBoundingClientRect().bottom-window.innerHeight+130)
- }
+ // Keep the tapped map point at the same screen position, including when
+ // the overview banner above the map is removed or restored.
+ if(fromMap){
+  const delta=$('shore').getBoundingClientRect().top-oldTop;
+  if(Math.abs(delta)>0.5)window.scrollBy(0,delta)
+ }else scrollMapStart()
 }
-$('clearStage').onclick=()=>{chooseStage(-1);$('mapTimebar').scrollIntoView({block:'start'})};
+$('clearStage').onclick=()=>chooseStage(-1,false);
 for(const k of ['both','onlyPlan','onlyHearts'])$(k).onclick=()=>{mapFilter=k;mapPanel();$('stops').scrollTop=0};
 $('shore').onclick=e=>{
  const b=e.target.closest('[data-place]');
@@ -1263,7 +1272,7 @@ $('stops').onclick=e=>{
  const b=e.target.closest('[data-locate]');if(!b)return;
  if(+b.dataset.minute<0){jumpToMinute(+b.dataset.minute);return}
  if(b.dataset.minute!==''){scrub=+b.dataset.minute;timeState()}
- mapPanel();$('mapTimebar').scrollIntoView({block:'start'})
+ mapPanel();scrollMapStart()
 };
 function browserLanguage(nav){
  const locale=String(nav?.languages?.[0]||nav?.language||'pt').split(/[-_]/)[0].toLowerCase();
